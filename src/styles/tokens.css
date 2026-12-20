@@ -1,22 +1,26 @@
 :root {
-  --accent: #7C8CFF;
-  --on-accent: #0E0E10;
+  --accent: #6C5CE7;
+  --accent-2: #D6306B;
+  --accent-3: #C98A00;
+  --on-accent: #FFFFFF;
 
-  --bg: #FAFAF8;
-  --on-bg: #1A1A1A;
-  --surface: #F3F3F0;
-  --on-surface: #1A1A1A;
-  --surface-hover: #EAEAE5;
-  --on-surface-hover: #1A1A1A;
-  --muted: #5C5C66;
-  --border: #E2E2DC;
-  --callout: #F1F2FA;
-  --on-callout: #1A1A1A;
-  --link: #4353C3;
-  --scrim: rgba(26, 26, 26, 0.8);
+  --bg: #FAF6EE;
+  --on-bg: #14111A;
+  --surface: #F1EADA;
+  --on-surface: #14111A;
+  --surface-hover: #E7DEC8;
+  --on-surface-hover: #14111A;
+  --muted: #5C546B;
+  --border: #14111A;
+  --border-subtle: #D5CCB8;
+  --border-hard: #14111A;
+  --callout: #F5EBF2;
+  --on-callout: #14111A;
+  --link: #5641D6;
+  --scrim: rgba(20, 17, 26, 0.82);
 
-  --radius-sm: 4px;
-  --radius: 8px;
+  --radius-sm: 2px;
+  --radius: 4px;
 
   --gutter-xs: 4px;
   --gutter-sm: 8px;
@@ -25,23 +29,31 @@
   --gutter-xl: 32px;
   --section-gap: 48px;
 
+  --font-display: 'Bangers', 'Impact', sans-serif;
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --transition-color: color 120ms linear, background-color 120ms linear, border-color 120ms linear;
+  --transition-color: color 120ms linear, background-color 120ms linear, border-color 120ms linear, transform 120ms linear;
 }
 
 html.dark {
-  --bg: #0E0E10;
-  --on-bg: #E6E6E8;
-  --surface: #151518;
-  --on-surface: #E6E6E8;
-  --surface-hover: #1C1C21;
-  --on-surface-hover: #E6E6E8;
-  --muted: #8A8A93;
-  --border: #26262B;
-  --callout: #13141D;
-  --on-callout: #E6E6E8;
-  --link: #7C8CFF;
-  --scrim: rgba(8, 8, 10, 0.8);
+  --accent: #F5C542;
+  --accent-2: #E84393;
+  --accent-3: #8C7AE6;
+  --on-accent: #120D1D;
+
+  --bg: #120D1D;
+  --on-bg: #F4F0FA;
+  --surface: #1B142B;
+  --on-surface: #F4F0FA;
+  --surface-hover: #261C3D;
+  --on-surface-hover: #F4F0FA;
+  --muted: #A99EC4;
+  --border: #4A3973;
+  --border-subtle: #2D224A;
+  --border-hard: #F5C542;
+  --callout: #24132C;
+  --on-callout: #F4F0FA;
+  --link: #F5C542;
+  --scrim: rgba(10, 6, 18, 0.86);
 }

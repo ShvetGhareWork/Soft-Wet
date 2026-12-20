@@ -28,8 +28,12 @@ export function QuickRevisionPage() {
     <div className="page-container">
       <main className="reading-col" style={{ gap: 'var(--gutter-lg)' }}>
         <header style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gutter-sm)' }}>
-          <h1 className="h-lg">Quick revision</h1>
-          <p className="lead-text">One-line revision summaries grouped by section.</p>
+          <div className="jojo-hero-meta">
+            <span className="stand-badge">STAND STATS</span>
+            <span className="menacing-tag" aria-hidden="true">ゴゴゴゴ</span>
+          </div>
+          <h1 className="h-lg jojo-display">Quick revision</h1>
+          <p className="lead-text">&ldquo;Yare Yare Daze...&rdquo; — One-line revision summaries grouped by section.</p>
         </header>
 
         <label className="filter-wrap">

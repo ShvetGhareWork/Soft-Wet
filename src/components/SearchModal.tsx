@@ -97,7 +97,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search topics, patterns, or keywords..."
+            placeholder="Search Stands, patterns, or keywords (Yare Yare Daze)..."
             aria-label="Search notes"
             className="search-dialog-input"
           />
@@ -114,7 +114,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         <div className="search-results">
           {groups.length === 0 ? (
             <div style={{ padding: '24px 16px', textAlign: 'center', color: 'var(--muted)', fontSize: '14px' }}>
-              No matching topics found.
+              NANI?! No matching topics found.
             </div>
           ) : (
             groups.map((group) => (

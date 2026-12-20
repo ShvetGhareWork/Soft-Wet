@@ -54,7 +54,7 @@ export function CodeBlock({ language = 'text', code }: CodeBlockProps) {
           aria-label="Copy code"
         >
           {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-          <span>{copied ? 'Copied' : 'Copy'}</span>
+          <span>{copied ? 'ORA! Copied!' : 'Copy'}</span>
         </button>
       </div>
       <pre>

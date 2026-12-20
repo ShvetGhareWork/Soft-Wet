@@ -72,14 +72,14 @@ export function Layout({ children, searchOpen, setSearchOpen }: LayoutProps) {
         <div className="sidebar-header">
           <div className="sidebar-brand-row">
             <Link to="/" className="brand-link">
-              Shvet&apos;s HLD/LLD Notes
+              Shvet&apos;s Bizarre Notes
             </Link>
             <button
               type="button"
               className="theme-toggle"
               onClick={toggleTheme}
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={isDark ? 'Switch to Morioh Light mode' : 'Switch to ZA WARUDO Dark mode'}
+              title={isDark ? 'Switch to Morioh Light mode' : 'Switch to ZA WARUDO Dark mode'}
             >
               {isDark ? <SunIcon size={16} /> : <MoonIcon size={16} />}
             </button>
@@ -160,7 +160,7 @@ export function Layout({ children, searchOpen, setSearchOpen }: LayoutProps) {
           </button>
 
           <Link to="/" className="brand-link">
-            Shvet&apos;s HLD/LLD Notes
+            Shvet&apos;s Bizarre Notes
           </Link>
 
           <div className="mobile-topbar-actions">
@@ -202,8 +202,8 @@ export function Layout({ children, searchOpen, setSearchOpen }: LayoutProps) {
             aria-labelledby="mobile-drawer-title"
           >
             <header className="drawer-header">
-              <h2 id="mobile-drawer-title" className="h-sm">
-                Shvet&apos;s HLD/LLD Notes
+              <h2 id="mobile-drawer-title" className="h-sm jojo-display">
+                Shvet&apos;s Bizarre Notes
               </h2>
               <button
                 type="button"

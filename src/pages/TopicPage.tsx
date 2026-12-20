@@ -71,7 +71,7 @@ export function TopicPage() {
             <span aria-hidden="true">/</span>
             <span className="breadcrumb-current">{topic.title}</span>
           </nav>
-          <h1 className="h-lg">{topic.title}</h1>
+          <h1 className="h-lg jojo-display">{topic.title}</h1>
           <p className="lead-text">{topic.summary}</p>
         </header>
 
@@ -95,7 +95,10 @@ export function TopicPage() {
 
         {topic.interviewTrapMd && (
           <section id="interview-trap" className="callout-trap">
-            <h3>Interview trap</h3>
+            <div className="callout-trap-header">
+              <h3>Menacing Interview Trap</h3>
+              <span className="menacing-tag" aria-hidden="true">ゴゴゴゴ</span>
+            </div>
             <div className="markdown-body">
               <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
                 {topic.interviewTrapMd}
@@ -107,7 +110,7 @@ export function TopicPage() {
         <section id="original-sketch">
           <details className="sketch-details">
             <summary className="sketch-summary">
-              <span>Original sketch</span>
+              <span>Original sketch (Hermit Purple Vision)</span>
               <ExpandMoreIcon size={18} />
             </summary>
             <div className="sketch-body">
@@ -133,7 +136,7 @@ export function TopicPage() {
         <nav aria-label="Pagination" className="pagination">
           {prev ? (
             <Link to={prev.path} className="pagination-card">
-              <span className="pagination-label">Previous</span>
+              <span className="pagination-label">← Previous</span>
               <span className="pagination-title">{prev.title}</span>
             </Link>
           ) : (
@@ -141,7 +144,7 @@ export function TopicPage() {
           )}
           {next && (
             <Link to={next.path} className="pagination-card next">
-              <span className="pagination-label">Next</span>
+              <span className="pagination-label">To Be Continued →</span>
               <span className="pagination-title">{next.title}</span>
             </Link>
           )}
