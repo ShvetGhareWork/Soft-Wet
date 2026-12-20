@@ -1,0 +1,93 @@
+import { Fragment, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { getSections } from '../lib/notes';
+import { FilterIcon } from '../components/Icons';
+
+export function QuickRevisionPage() {
+  const [filter, setFilter] = useState('');
+  const sections = getSections();
+
+  const filteredSections = useMemo(() => {
+    const q = filter.trim().toLowerCase();
+    if (!q) return sections;
+
+    return sections
+      .map((sec) => ({
+        ...sec,
+        topics: sec.topics.filter(
+          (t) =>
+            t.title.toLowerCase().includes(q) ||
+            t.summary.toLowerCase().includes(q) ||
+            sec.name.toLowerCase().includes(q)
+        ),
+      }))
+      .filter((sec) => sec.topics.length > 0);
+  }, [filter, sections]);
+
+  return (
+    <div className="page-container">
+      <main className="reading-col" style={{ gap: 'var(--gutter-lg)' }}>
+        <header style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gutter-sm)' }}>
+          <h1 className="h-lg">Quick revision</h1>
+          <p className="lead-text">One-line revision summaries grouped by section.</p>
+        </header>
+
+        <label className="filter-wrap">
+          <span className="sr-only">Filter topics</span>
+          <span className="filter-icon">
+            <FilterIcon size={18} />
+          </span>
+          <input
+            type="text"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            placeholder="Filter by topic or keyword..."
+            className="filter-input"
+          />
+        </label>
+
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" className="qr-topic-cell">
+                  Topic
+                </th>
+                <th scope="col">One-line summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredSections.length === 0 ? (
+                <tr>
+                  <td colSpan={2} style={{ color: 'var(--muted)', textAlign: 'center', padding: '24px' }}>
+                    No topics match &ldquo;{filter}&rdquo;.
+                  </td>
+                </tr>
+              ) : (
+                filteredSections.map((section) => (
+                  <Fragment key={section.slug}>
+                    <tr className="qr-group-row">
+                      <th colSpan={2} scope="colgroup">
+                        {section.name}
+                      </th>
+                    </tr>
+                    {section.topics.map((topic) => (
+                      <tr key={topic.path} className="qr-row">
+                        <td className="qr-topic-cell">
+                          <Link to={topic.path} className="qr-topic-link">
+                            {topic.title}
+                          </Link>
+                        </td>
+                        <td>{topic.summary}</td>
+                      </tr>
+                    ))}
+                  </Fragment>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  );
+}

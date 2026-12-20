@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search — Shvet's HLD/LLD Notes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased relative min-h-screen">
+  <!-- Underlying Page (Dimmed) -->
+  <div aria-hidden="true" class="flex min-h-screen w-full opacity-30 pointer-events-none select-none">
+    <aside class="hidden md:flex w-[260px] shrink-0 min-h-screen border-r border-dark-border bg-dark-surface p-gutter-md flex-col gap-gutter-md">
+      <span class="font-headline text-headline-sm text-dark-on-surface">Shvet's HLD/LLD Notes</span>
+      <div class="rounded border border-dark-border bg-dark-background px-gutter-sm py-gutter-xs text-body-sm text-dark-muted">Search...</div>
+      <span class="font-label text-label-md text-dark-on-surface">Quick revision</span>
+    </aside>
+    <main class="flex-1 min-w-0 px-gutter-lg md:px-section py-gutter-xl md:py-section flex justify-center">
+      <div class="w-full max-w-[720px] flex flex-col gap-gutter-lg">
+        <h1 class="font-headline text-headline-lg text-dark-on-background">Shvet's HLD/LLD Notes</h1>
+        <p class="font-body text-body-md text-dark-muted">Concise software engineering revision notes for distributed systems, Java internals, caching, microservices, and design patterns.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Dimmed Scrim + Centered Modal -->
+  <div class="fixed inset-0 bg-dark-scrim/80 flex items-start justify-center pt-16 md:pt-24 px-gutter-md">
+    <dialog
+      open
+      data-component-id="modal-standard"
+      data-component-type="modal"
+      data-component-variant="standard"
+      aria-labelledby="search-modal-title"
+      class="static w-full max-w-[600px] rounded border border-dark-border bg-dark-surface text-dark-on-surface p-0 m-0"
+    >
+      <!-- Search Input Header -->
+      <header class="flex items-center gap-gutter-sm border-b border-dark-border px-gutter-md py-gutter-sm">
+        <h2 id="search-modal-title" class="sr-only font-headline text-headline-sm">Search notes</h2>
+        <span class="material-symbols-outlined text-[20px] text-dark-muted" aria-hidden="true">search</span>
+        <input
+          type="search"
+          value="Cache"
+          aria-label="Search notes"
+          class="w-full bg-transparent border-0 p-gutter-xs font-body text-body-md text-dark-on-surface placeholder:text-dark-muted focus:ring-0 focus:outline-none"
+        >
+        <button
+          type="button"
+          aria-label="Close search"
+          class="inline-flex items-center justify-center w-8 h-8 rounded text-dark-muted hover:text-dark-on-surface hover:bg-dark-surface-hover"
+        >
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </header>
+
+      <!-- Grouped Results -->
+      <div class="p-gutter-sm flex flex-col gap-gutter-md max-h-[420px] overflow-y-auto">
+        <!-- Group: Messaging and Caching -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-muted">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Messaging and Caching</span>
+          </div>
+          <ul class="flex flex-col gap-1">
+            <li>
+              <a href="../topic-cache-stampede/TopicCacheStampede.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-dark-surface-hover border border-dark-border">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-soft-indigo">Cache Stampede</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">TTL jitter and promise coalescing to prevent DB overload</span>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-soft-indigo" aria-hidden="true">keyboard_return</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-hover">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Cache Penetration</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">Bloom filter checks non-existent keys before hitting the database</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-hover">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Idempotency</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">Same operation done many times changes state only once</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Group: Distributed Systems -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-muted">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Distributed Systems</span>
+          </div>
+          <ul class="flex flex-col gap-1">
+            <li>
+              <a href="#" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-hover">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Primary-Backup Replication</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">Synchronous vs asynchronous state replication and failover</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Keyboard Hints Footer -->
+      <footer class="flex flex-wrap items-center justify-between gap-gutter-sm border-t border-dark-border px-gutter-md py-gutter-sm text-dark-muted">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm">
+            <kbd class="font-code text-code-sm border border-dark-border bg-dark-background rounded-sm px-2 py-1 text-dark-on-surface">↑</kbd>
+            <kbd class="font-code text-code-sm border border-dark-border bg-dark-background rounded-sm px-2 py-1 text-dark-on-surface">↓</kbd>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">to move</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm">
+            <kbd class="font-code text-code-sm border border-dark-border bg-dark-background rounded-sm px-2 py-1 text-dark-on-surface">Enter</kbd>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">to open</span>
+          </span>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm">
+          <kbd class="font-code text-code-sm border border-dark-border bg-dark-background rounded-sm px-2 py-1 text-dark-on-surface">Esc</kbd>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">to close</span>
+        </span>
+      </footer>
+    </dialog>
+  </div>
+</body>
+</html>

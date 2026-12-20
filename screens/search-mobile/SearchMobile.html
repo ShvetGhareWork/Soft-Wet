@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased min-h-screen relative">
+  <!-- Underlying Mobile Page (Dimmed) -->
+  <div aria-hidden="true" class="opacity-30 pointer-events-none select-none">
+    <header class="flex items-center justify-between px-gutter-sm py-gutter-xs border-b border-dark-border bg-dark-background">
+      <span class="inline-flex items-center justify-center min-w-[44px] min-h-[44px]"><span class="material-symbols-outlined text-[20px]">menu</span></span>
+      <span class="font-headline text-headline-sm text-dark-on-background">Shvet's HLD/LLD Notes</span>
+      <span class="inline-flex items-center justify-center min-w-[44px] min-h-[44px]"><span class="material-symbols-outlined text-[20px]">search</span></span>
+    </header>
+    <main class="px-gutter-md py-gutter-lg">
+      <h1 class="font-headline text-headline-lg text-dark-on-background">Shvet's HLD/LLD Notes</h1>
+    </main>
+  </div>
+
+  <!-- Dimmed Scrim + Mobile Search Sheet -->
+  <div class="fixed inset-0 bg-dark-scrim/80 flex items-start justify-center p-gutter-md pt-gutter-xl">
+    <dialog
+      open
+      data-component-id="modal-standard"
+      data-component-type="modal"
+      data-component-variant="standard"
+      aria-labelledby="mobile-search-title"
+      class="static w-full rounded border border-dark-border bg-dark-surface text-dark-on-surface p-0 m-0"
+    >
+      <header class="flex items-center gap-gutter-xs border-b border-dark-border px-gutter-sm py-gutter-xs">
+        <h2 id="mobile-search-title" class="sr-only font-headline text-headline-sm">Search notes</h2>
+        <span class="material-symbols-outlined text-[20px] text-dark-muted pl-gutter-xs" aria-hidden="true">search</span>
+        <input
+          type="search"
+          value="Cache"
+          aria-label="Search notes"
+          class="w-full min-h-[44px] bg-transparent border-0 px-gutter-xs font-body text-body-md text-dark-on-surface placeholder:text-dark-muted focus:ring-0 focus:outline-none"
+        >
+        <a
+          href="../home-mobile/HomeMobile.html"
+          aria-label="Close search"
+          class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-dark-muted hover:text-dark-on-surface"
+        >
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </a>
+      </header>
+
+      <!-- Grouped Results -->
+      <div class="p-gutter-sm flex flex-col gap-gutter-md max-h-[540px] overflow-y-auto">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-muted">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Messaging and Caching</span>
+          </div>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="../topic-cache-stampede-mobile/TopicCacheStampedeMobile.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm py-gutter-sm rounded bg-dark-surface-hover border border-dark-border">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-soft-indigo">Cache Stampede</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">TTL jitter and promise coalescing</span>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-soft-indigo" aria-hidden="true">arrow_forward</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between min-h-[44px] px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-hover">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Cache Penetration</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">Bloom filter before database</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between min-h-[44px] px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-hover">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Idempotency</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">State changes only once per operation</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-muted">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Distributed Systems</span>
+          </div>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="#" class="flex items-center justify-between min-h-[44px] px-gutter-sm py-gutter-sm rounded hover:bg-dark-surface-hover">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Primary-Backup Replication</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">State replication and failover</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</body>
+</html>

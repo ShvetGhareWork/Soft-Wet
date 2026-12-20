@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/codeblock.tsx","./src/components/icons.tsx","./src/components/layout.tsx","./src/components/searchmodal.tsx","./src/lib/notes.ts","./src/lib/search.ts","./src/pages/homepage.tsx","./src/pages/quickrevisionpage.tsx","./src/pages/topicpage.tsx"],"version":"5.9.3"}

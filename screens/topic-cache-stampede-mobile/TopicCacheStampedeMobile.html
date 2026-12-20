@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cache Stampede — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased min-h-screen">
+  <!-- Sticky Mobile Top Bar -->
+  <header class="sticky top-0 z-20 flex items-center justify-between px-gutter-sm py-gutter-xs border-b border-dark-border bg-dark-background">
+    <button
+      data-component-id="button-icon"
+      data-component-type="button"
+      data-component-variant="icon"
+      type="button"
+      aria-label="Open navigation menu"
+      onclick="document.getElementById('topic-drawer').showModal()"
+      class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-dark-on-background hover:bg-dark-surface-hover"
+    >
+      <span class="material-symbols-outlined text-[20px]">menu</span>
+    </button>
+
+    <a href="../home-mobile/HomeMobile.html" class="font-headline text-headline-sm text-dark-on-background">
+      <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Shvet's HLD/LLD Notes</span>
+    </a>
+
+    <a
+      href="../search-mobile/SearchMobile.html"
+      aria-label="Search notes"
+      class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-dark-on-background hover:bg-dark-surface-hover"
+    >
+      <span class="material-symbols-outlined text-[20px]">search</span>
+    </a>
+  </header>
+
+  <!-- Slide-over Drawer -->
+  <dialog
+    id="topic-drawer"
+    data-component-id="modal-drawer"
+    data-component-type="modal"
+    data-component-variant="drawer"
+    aria-labelledby="topic-drawer-title"
+    class="fixed inset-y-0 left-0 m-0 h-full max-h-none w-[280px] rounded-none border-r border-dark-border bg-dark-surface text-dark-on-surface p-0 backdrop:bg-dark-scrim/80"
+  >
+    <header class="flex items-center justify-between border-b border-dark-border px-gutter-md py-gutter-xs">
+      <h2 id="topic-drawer-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Shvet's HLD/LLD Notes</h2>
+      <button
+        type="button"
+        aria-label="Close navigation menu"
+        onclick="document.getElementById('topic-drawer').close()"
+        class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-dark-muted hover:text-dark-on-surface"
+      >
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </header>
+    <nav aria-label="Mobile topics" class="p-gutter-md flex flex-col gap-gutter-xs">
+      <a href="#" aria-current="page" class="flex items-center min-h-[44px] px-gutter-sm border-l-2 border-soft-indigo font-body text-body-sm text-soft-indigo">Cache Stampede</a>
+      <a href="#" class="flex items-center min-h-[44px] px-gutter-sm font-body text-body-sm text-dark-muted">Cache Penetration</a>
+      <a href="#" class="flex items-center min-h-[44px] px-gutter-sm font-body text-body-sm text-dark-muted">Idempotency</a>
+      <a href="#" class="flex items-center min-h-[44px] px-gutter-sm font-body text-body-sm text-dark-muted">Kafka</a>
+    </nav>
+  </dialog>
+
+  <!-- Main Content -->
+  <main class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+    <header class="flex flex-col gap-gutter-sm border-b border-dark-border pb-gutter-md">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-sm text-dark-muted">
+        <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center min-h-[44px] hover:text-dark-on-background">Messaging and Caching</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-dark-on-background">Cache Stampede</span>
+      </nav>
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-background">
+        Cache Stampede
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-muted text-pretty">
+        Thousands of users ask for the same data exactly when it expires, so the database gets overloaded.
+      </p>
+    </header>
+
+    <!-- Key points -->
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-background">
+        Key points
+      </h2>
+      <ul class="list-disc pl-gutter-lg flex flex-col gap-gutter-sm font-body text-body-md text-dark-on-background">
+        <li>Occurs when a hot key's TTL expires and concurrent requests miss the cache simultaneously.</li>
+        <li>Add random jitter to the TTL so keys expire at staggered intervals.</li>
+        <li>Use promise coalescing so one request refills the cache while others wait.</li>
+      </ul>
+    </section>
+
+    <!-- Details + Sideways-Scrolling Code Block -->
+    <section class="flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-background">
+        Details
+      </h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-background text-pretty">
+        Coalesce concurrent misses per key using a <code class="font-code text-code-sm bg-dark-surface border border-dark-border rounded-sm px-1 py-1">ConcurrentHashMap</code> of <code class="font-code text-code-sm bg-dark-surface border border-dark-border rounded-sm px-1 py-1">CompletableFuture</code> instances.
+      </p>
+
+      <div class="rounded border border-dark-border bg-dark-surface overflow-hidden">
+        <div class="flex items-center justify-between px-gutter-md py-gutter-xs border-b border-dark-border">
+          <span data-design-text-token="code-sm" class="font-code text-code-sm text-dark-muted">Java</span>
+          <button
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            type="button"
+            class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-sm rounded border border-dark-border bg-dark-background text-dark-muted hover:text-dark-on-background"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Copy</span>
+          </button>
+        </div>
+        <pre class="p-gutter-md overflow-x-auto font-code text-code-sm text-dark-on-surface"><code>private final ConcurrentHashMap&lt;String, CompletableFuture&lt;String&gt;&gt; inFlight = new ConcurrentHashMap&lt;&gt;();
+
+public String getWithCoalescing(String key) {
+    String cached = cache.get(key);
+    if (cached != null) return cached;
+
+    CompletableFuture&lt;String&gt; future = inFlight.computeIfAbsent(key, k -&gt;
+        CompletableFuture.supplyAsync(() -&gt; {
+            try {
+                String value = db.fetch(k);
+                int jitter = ThreadLocalRandom.current().nextInt(0, 60);
+                cache.set(k, value, 300 + jitter);
+                return value;
+            } finally {
+                inFlight.remove(k);
+            }
+        })
+    );
+    return future.join();
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- Interview trap -->
+    <section class="border-l-2 border-soft-indigo bg-dark-callout rounded-r px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+      <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-callout">
+        Interview trap
+      </h3>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-callout text-pretty">
+        Do not confuse Cache Stampede with Cache Penetration. Stampede hits expired popular keys; penetration hits non-existent keys.
+      </p>
+    </section>
+
+    <!-- Original Sketch -->
+    <section class="flex flex-col gap-gutter-sm">
+      <details open class="rounded border border-dark-border bg-dark-surface">
+        <summary class="flex items-center justify-between cursor-pointer list-none min-h-[44px] px-gutter-md py-gutter-xs font-headline text-headline-sm text-dark-on-surface border-b border-dark-border">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Original sketch</span>
+          <span class="material-symbols-outlined text-[18px] text-dark-muted" aria-hidden="true">expand_more</span>
+        </summary>
+        <div class="p-gutter-sm">
+          <div class="rounded border border-dark-border overflow-hidden bg-dark-background">
+            <img
+              src="../../images/cache_stampede_sketch.jpg"
+              alt="Handwritten notebook page showing Cache Stampede diagram"
+              class="w-full h-auto object-cover block"
+            >
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Previous / Next Navigation -->
+    <nav aria-label="Pagination" class="pt-gutter-md border-t border-dark-border grid grid-cols-2 gap-gutter-sm">
+      <a href="#" class="flex flex-col justify-center min-h-[44px] py-gutter-sm px-gutter-md rounded border border-dark-border bg-dark-surface">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted">Previous</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-soft-indigo">Idempotency</span>
+      </a>
+      <a href="#" class="flex flex-col items-end justify-center min-h-[44px] py-gutter-sm px-gutter-md rounded border border-dark-border bg-dark-surface">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted">Next</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-soft-indigo">Cache Penetration</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

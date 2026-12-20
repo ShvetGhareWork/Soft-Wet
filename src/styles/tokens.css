@@ -1,0 +1,47 @@
+:root {
+  --accent: #7C8CFF;
+  --on-accent: #0E0E10;
+
+  --bg: #FAFAF8;
+  --on-bg: #1A1A1A;
+  --surface: #F3F3F0;
+  --on-surface: #1A1A1A;
+  --surface-hover: #EAEAE5;
+  --on-surface-hover: #1A1A1A;
+  --muted: #5C5C66;
+  --border: #E2E2DC;
+  --callout: #F1F2FA;
+  --on-callout: #1A1A1A;
+  --link: #4353C3;
+  --scrim: rgba(26, 26, 26, 0.8);
+
+  --radius-sm: 4px;
+  --radius: 8px;
+
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --section-gap: 48px;
+
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --transition-color: color 120ms linear, background-color 120ms linear, border-color 120ms linear;
+}
+
+html.dark {
+  --bg: #0E0E10;
+  --on-bg: #E6E6E8;
+  --surface: #151518;
+  --on-surface: #E6E6E8;
+  --surface-hover: #1C1C21;
+  --on-surface-hover: #E6E6E8;
+  --muted: #8A8A93;
+  --border: #26262B;
+  --callout: #13141D;
+  --on-callout: #E6E6E8;
+  --link: #7C8CFF;
+  --scrim: rgba(8, 8, 10, 0.8);
+}

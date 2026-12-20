@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cache Stampede — Shvet's HLD/LLD Notes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="flex min-h-screen w-full">
+    <!-- Left Sidebar (260px) -->
+    <aside class="hidden md:flex w-[260px] shrink-0 min-h-screen border-r border-dark-border bg-dark-surface flex-col">
+      <div class="p-gutter-md border-b border-dark-border flex flex-col gap-gutter-md">
+        <a href="../home-desktop/HomeDesktop.html" class="font-headline text-headline-sm text-dark-on-surface hover:text-soft-indigo">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Shvet's HLD/LLD Notes</span>
+        </a>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full">
+          <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Search notes</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-dark-muted absolute left-2 pointer-events-none">search</span>
+          <input
+            type="search"
+            placeholder="Search..."
+            class="w-full rounded border border-dark-border bg-dark-background pl-8 pr-12 py-1 font-body text-body-sm text-dark-on-background placeholder:text-dark-muted focus:border-soft-indigo focus:ring-0 focus:outline-none"
+          >
+          <span data-design-text-token="code-sm" class="font-code text-code-sm text-dark-muted border border-dark-border rounded-sm px-1 py-1 absolute right-1 pointer-events-none">Ctrl+K</span>
+        </label>
+
+        <a href="../quick-revision/QuickRevision.html" class="flex items-center gap-gutter-sm px-gutter-sm py-1 rounded font-label text-label-md text-dark-on-surface hover:bg-dark-surface-hover">
+          <span class="material-symbols-outlined text-[16px] text-dark-muted" aria-hidden="true">table_rows</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Quick revision</span>
+        </a>
+      </div>
+
+      <nav aria-label="Topics" class="p-gutter-md flex flex-col gap-gutter-md overflow-y-auto">
+        <details class="group">
+          <summary class="flex items-center justify-between cursor-pointer list-none py-1 font-headline text-headline-sm text-dark-on-surface">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Distributed Systems</span>
+            <span class="material-symbols-outlined text-[16px] text-dark-muted" aria-hidden="true">chevron_right</span>
+          </summary>
+          <ul class="mt-1 flex flex-col gap-1 pl-gutter-sm border-l border-dark-border">
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">MapReduce</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">RPC and Threads</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">GFS</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Primary-Backup Replication</a></li>
+          </ul>
+        </details>
+
+        <details class="group">
+          <summary class="flex items-center justify-between cursor-pointer list-none py-1 font-headline text-headline-sm text-dark-on-surface">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Java and Spring</span>
+            <span class="material-symbols-outlined text-[16px] text-dark-muted" aria-hidden="true">chevron_right</span>
+          </summary>
+          <ul class="mt-1 flex flex-col gap-1 pl-gutter-sm border-l border-dark-border">
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Spring Security</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Multithreading</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">HashMap vs ConcurrentHashMap</a></li>
+          </ul>
+        </details>
+
+        <details open class="group">
+          <summary class="flex items-center justify-between cursor-pointer list-none py-1 font-headline text-headline-sm text-dark-on-surface">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Messaging and Caching</span>
+            <span class="material-symbols-outlined text-[16px] text-dark-muted" aria-hidden="true">expand_more</span>
+          </summary>
+          <ul class="mt-1 flex flex-col gap-1 pl-gutter-sm border-l border-dark-border">
+            <li>
+              <a href="#" aria-current="page" class="block py-1 pl-gutter-sm -ml-2 border-l-2 border-soft-indigo font-body text-body-sm text-soft-indigo font-medium">
+                Cache Stampede
+              </a>
+            </li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Cache Penetration</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Idempotency</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Kafka</a></li>
+          </ul>
+        </details>
+
+        <details class="group">
+          <summary class="flex items-center justify-between cursor-pointer list-none py-1 font-headline text-headline-sm text-dark-on-surface">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Microservices</span>
+            <span class="material-symbols-outlined text-[16px] text-dark-muted" aria-hidden="true">chevron_right</span>
+          </summary>
+          <ul class="mt-1 flex flex-col gap-1 pl-gutter-sm border-l border-dark-border">
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Circuit Breaker</a></li>
+          </ul>
+        </details>
+
+        <details class="group">
+          <summary class="flex items-center justify-between cursor-pointer list-none py-1 font-headline text-headline-sm text-dark-on-surface">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Design Patterns</span>
+            <span class="material-symbols-outlined text-[16px] text-dark-muted" aria-hidden="true">chevron_right</span>
+          </summary>
+          <ul class="mt-1 flex flex-col gap-1 pl-gutter-sm border-l border-dark-border">
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Singleton</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Factory</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Builder</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Adapter</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Facade</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Decorator</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Observer</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Strategy</a></li>
+            <li><a href="#" class="block py-1 pl-gutter-sm font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Visitor</a></li>
+          </ul>
+        </details>
+      </nav>
+    </aside>
+
+    <!-- Main Reading Area + Right Outline -->
+    <div class="flex-1 min-w-0 flex justify-center gap-gutter-xl px-gutter-lg md:px-gutter-xl py-gutter-xl md:py-section">
+      <!-- Reading Column (max 720px) -->
+      <main class="w-full min-w-0 max-w-[720px] flex flex-col gap-gutter-xl">
+        <header class="flex flex-col gap-gutter-sm border-b border-dark-border pb-gutter-lg">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-md text-dark-muted">
+            <a href="../home-desktop/HomeDesktop.html" class="hover:text-dark-on-background">Messaging and Caching</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-dark-on-background">Cache Stampede</span>
+          </nav>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-background">
+            Cache Stampede
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-muted text-pretty">
+            Thousands of users ask for the same data exactly when it expires, so the database gets overloaded.
+          </p>
+        </header>
+
+        <!-- Key points -->
+        <section id="key-points" class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-background">
+            Key points
+          </h2>
+          <ul class="list-disc pl-gutter-lg flex flex-col gap-gutter-sm font-body text-body-md text-dark-on-background">
+            <li>Occurs when a hot key's TTL expires and thousands of concurrent requests miss the cache simultaneously.</li>
+            <li>Every cache miss falls through to the primary database, causing CPU saturation and cascading timeouts.</li>
+            <li>Add random jitter to the TTL so keys expire at staggered intervals instead of a single spike.</li>
+            <li>Use promise coalescing (single-flight) so only one request queries the database and refills the cache while others wait on the shared result.</li>
+          </ul>
+        </section>
+
+        <!-- Details + Code Block -->
+        <section id="details" class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-background">
+            Details
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-background text-pretty">
+            In Java, you can coalesce concurrent misses per key using a <code class="font-code text-code-md bg-dark-surface border border-dark-border rounded-sm px-2 py-1">ConcurrentHashMap</code> of <code class="font-code text-code-md bg-dark-surface border border-dark-border rounded-sm px-2 py-1">CompletableFuture</code> instances. The first caller inserts a future and loads from the database; concurrent callers receive the same future and await it.
+          </p>
+
+          <!-- Code Block -->
+          <div class="rounded border border-dark-border bg-dark-surface overflow-hidden">
+            <div class="flex items-center justify-between px-gutter-md py-gutter-sm border-b border-dark-border">
+              <span data-design-text-token="code-sm" class="font-code text-code-sm text-dark-muted">Java</span>
+              <button
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                type="button"
+                class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-dark-border bg-dark-background text-dark-muted hover:text-dark-on-background hover:bg-dark-surface-hover focus-visible:outline focus-visible:outline-1 focus-visible:outline-soft-indigo"
+              >
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Copy</span>
+              </button>
+            </div>
+            <pre class="p-gutter-md overflow-x-auto font-code text-code-md text-dark-on-surface"><code>private final ConcurrentHashMap&lt;String, CompletableFuture&lt;String&gt;&gt; inFlight = new ConcurrentHashMap&lt;&gt;();
+
+public String getWithCoalescing(String key) {
+    String cached = cache.get(key);
+    if (cached != null) return cached;
+
+    CompletableFuture&lt;String&gt; future = inFlight.computeIfAbsent(key, k -&gt;
+        CompletableFuture.supplyAsync(() -&gt; {
+            try {
+                String value = db.fetch(k);
+                int jitter = ThreadLocalRandom.current().nextInt(0, 60);
+                cache.set(k, value, 300 + jitter);
+                return value;
+            } finally {
+                inFlight.remove(k);
+            }
+        })
+    );
+    return future.join();
+}</code></pre>
+          </div>
+        </section>
+
+        <!-- Interview trap callout -->
+        <section id="interview-trap" class="border-l-2 border-soft-indigo bg-dark-callout rounded-r px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-callout">
+            Interview trap
+          </h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-callout text-pretty">
+            Do not confuse Cache Stampede with Cache Penetration. A stampede happens on valid, popular keys whose TTL just expired; penetration happens when callers repeatedly query keys that do not exist in the database at all (solved with a Bloom filter or null caching).
+          </p>
+        </section>
+
+        <!-- Original Sketch Block -->
+        <section id="original-sketch" class="flex flex-col gap-gutter-sm">
+          <details open class="rounded border border-dark-border bg-dark-surface">
+            <summary class="flex items-center justify-between cursor-pointer list-none px-gutter-md py-gutter-sm font-headline text-headline-sm text-dark-on-surface border-b border-dark-border">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Original sketch</span>
+              <span class="material-symbols-outlined text-[18px] text-dark-muted" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="p-gutter-md">
+              <div class="rounded border border-dark-border overflow-hidden bg-dark-background">
+                <img
+                  src="../../images/cache_stampede_sketch.jpg"
+                  alt="Handwritten notebook page showing Cache Stampede, TTL jitter, and promise coalescing diagram"
+                  class="w-full h-auto object-cover block"
+                >
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Previous / Next Navigation -->
+        <nav aria-label="Pagination" class="pt-gutter-lg border-t border-dark-border flex items-center justify-between gap-gutter-md">
+          <a href="#" class="flex flex-col gap-gutter-xs py-gutter-sm px-gutter-md rounded border border-dark-border bg-dark-surface hover:bg-dark-surface-hover">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted">Previous</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-soft-indigo">Idempotency</span>
+          </a>
+          <a href="#" class="flex flex-col items-end gap-gutter-xs py-gutter-sm px-gutter-md rounded border border-dark-border bg-dark-surface hover:bg-dark-surface-hover">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted">Next</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-soft-indigo">Cache Penetration</span>
+          </a>
+        </nav>
+      </main>
+
+      <!-- Right Sidebar: On this page -->
+      <aside aria-label="On this page" class="w-[180px] shrink-0 hidden xl:block">
+        <div class="sticky top-section flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-dark-on-background">
+            On this page
+          </h2>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-dark-muted border-l border-dark-border pl-gutter-md">
+            <li><a href="#key-points" class="hover:text-dark-on-background">Key points</a></li>
+            <li><a href="#details" class="hover:text-dark-on-background">Details</a></li>
+            <li><a href="#interview-trap" class="hover:text-dark-on-background">Interview trap</a></li>
+            <li><a href="#original-sketch" class="hover:text-dark-on-background">Original sketch</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

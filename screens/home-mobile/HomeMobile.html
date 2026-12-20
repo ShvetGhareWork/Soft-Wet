@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shvet's HLD/LLD Notes — Mobile Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased min-h-screen">
+  <!-- Sticky Mobile Top Bar -->
+  <header class="sticky top-0 z-20 flex items-center justify-between px-gutter-sm py-gutter-xs border-b border-dark-border bg-dark-background">
+    <button
+      data-component-id="button-icon"
+      data-component-type="button"
+      data-component-variant="icon"
+      type="button"
+      aria-label="Open navigation menu"
+      onclick="document.getElementById('mobile-drawer').showModal()"
+      class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-dark-on-background hover:bg-dark-surface-hover"
+    >
+      <span class="material-symbols-outlined text-[20px]">menu</span>
+    </button>
+
+    <a href="#" class="font-headline text-headline-sm text-dark-on-background">
+      <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Shvet's HLD/LLD Notes</span>
+    </a>
+
+    <a
+      href="../search-mobile/SearchMobile.html"
+      aria-label="Search notes"
+      class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-dark-on-background hover:bg-dark-surface-hover"
+    >
+      <span class="material-symbols-outlined text-[20px]">search</span>
+    </a>
+  </header>
+
+  <!-- Slide-over Drawer -->
+  <dialog
+    id="mobile-drawer"
+    data-component-id="modal-drawer"
+    data-component-type="modal"
+    data-component-variant="drawer"
+    aria-labelledby="mobile-drawer-title"
+    class="fixed inset-y-0 left-0 m-0 h-full max-h-none w-[280px] rounded-none border-r border-dark-border bg-dark-surface text-dark-on-surface p-0 backdrop:bg-dark-scrim/80"
+  >
+    <header class="flex items-center justify-between border-b border-dark-border px-gutter-md py-gutter-xs">
+      <h2 id="mobile-drawer-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Shvet's HLD/LLD Notes</h2>
+      <button
+        type="button"
+        aria-label="Close navigation menu"
+        onclick="document.getElementById('mobile-drawer').close()"
+        class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-dark-muted hover:text-dark-on-surface"
+      >
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </header>
+    <nav aria-label="Mobile topics" class="p-gutter-md flex flex-col gap-gutter-sm overflow-y-auto">
+      <a href="../quick-revision/QuickRevision.html" class="flex items-center min-h-[44px] px-gutter-sm rounded font-label text-label-md text-dark-on-surface hover:bg-dark-surface-hover">Quick revision</a>
+      <a href="../topic-cache-stampede-mobile/TopicCacheStampedeMobile.html" class="flex items-center min-h-[44px] px-gutter-sm rounded font-body text-body-sm text-soft-indigo hover:bg-dark-surface-hover">Cache Stampede</a>
+      <a href="#" class="flex items-center min-h-[44px] px-gutter-sm rounded font-body text-body-sm text-dark-muted hover:bg-dark-surface-hover">Cache Penetration</a>
+      <a href="#" class="flex items-center min-h-[44px] px-gutter-sm rounded font-body text-body-sm text-dark-muted hover:bg-dark-surface-hover">Idempotency</a>
+      <a href="#" class="flex items-center min-h-[44px] px-gutter-sm rounded font-body text-body-sm text-dark-muted hover:bg-dark-surface-hover">MapReduce</a>
+    </nav>
+  </dialog>
+
+  <!-- Main Content -->
+  <main class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+    <header class="flex flex-col gap-gutter-sm">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-background">
+        Shvet's HLD/LLD Notes
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-muted text-pretty">
+        Concise software engineering revision notes for distributed systems, Java internals, caching, microservices, and design patterns.
+      </p>
+    </header>
+
+    <!-- Search Box -->
+    <div class="flex flex-col gap-gutter-sm">
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full">
+        <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search all revision notes</span>
+        <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-dark-muted absolute left-gutter-md pointer-events-none">search</span>
+        <input
+          type="search"
+          placeholder="Search topics or keywords..."
+          class="w-full min-h-[44px] rounded border border-dark-border bg-dark-surface pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-dark-on-background placeholder:text-dark-muted focus:border-soft-indigo focus:ring-0 focus:outline-none"
+        >
+      </label>
+
+      <a href="../quick-revision/QuickRevision.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-md text-soft-indigo hover:underline">
+        <span data-design-text-token="label-md" class="font-label text-label-md">Quick revision</span>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+    <!-- Sections List -->
+    <section aria-label="Note sections" class="flex flex-col border-t border-dark-border">
+      <div class="py-gutter-md border-b border-dark-border flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-background">Distributed Systems</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted tabular-nums">4 topics</span>
+        </div>
+        <div class="flex flex-wrap gap-x-gutter-md gap-y-gutter-xs font-body text-body-sm">
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">MapReduce</a>
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">RPC and Threads</a>
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">GFS</a>
+        </div>
+      </div>
+
+      <div class="py-gutter-md border-b border-dark-border flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-background">Java and Spring</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted tabular-nums">3 topics</span>
+        </div>
+        <div class="flex flex-wrap gap-x-gutter-md gap-y-gutter-xs font-body text-body-sm">
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">Spring Security</a>
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">Multithreading</a>
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">HashMap vs ConcurrentHashMap</a>
+        </div>
+      </div>
+
+      <div class="py-gutter-md border-b border-dark-border flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-background">Messaging and Caching</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted tabular-nums">4 topics</span>
+        </div>
+        <div class="flex flex-wrap gap-x-gutter-md gap-y-gutter-xs font-body text-body-sm">
+          <a href="../topic-cache-stampede-mobile/TopicCacheStampedeMobile.html" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">Cache Stampede</a>
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">Cache Penetration</a>
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">Idempotency</a>
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">Kafka</a>
+        </div>
+      </div>
+
+      <div class="py-gutter-md border-b border-dark-border flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-background">Microservices</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted tabular-nums">1 topic</span>
+        </div>
+        <div class="flex flex-wrap gap-x-gutter-md gap-y-gutter-xs font-body text-body-sm">
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">Circuit Breaker</a>
+        </div>
+      </div>
+
+      <div class="py-gutter-md border-b border-dark-border flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-background">Design Patterns</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted tabular-nums">9 topics</span>
+        </div>
+        <div class="flex flex-wrap gap-x-gutter-md gap-y-gutter-xs font-body text-body-sm">
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">Singleton</a>
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">Factory</a>
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">Builder</a>
+          <a href="#" class="inline-flex items-center min-h-[44px] text-soft-indigo hover:underline">Observer</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
