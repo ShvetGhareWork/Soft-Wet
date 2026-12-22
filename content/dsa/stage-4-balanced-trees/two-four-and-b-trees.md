@@ -16,6 +16,9 @@ complexity: Search/Insert/Delete: O(log n) in-memory; O(log_t n) disk I/Os
 
 ## Details
 
+
+
+![(2,4) Trees & Disk-Based B-Trees Diagram](/diagrams/dsa/two-four-and-b-trees.svg)
 ### (2,4) Trees (2-3-4 Trees)
 A **(2,4) Tree** is a multi-way search tree with two rules:
 1. **Size**: Every internal node has `2, 3,` or `4` children (`1, 2,` or `3` keys).

@@ -19,6 +19,9 @@ complexity: Container Loading: O(m log m); 0/1 Knapsack k-Heuristic: O(n^(k+1)) 
 
 ## Details
 
+
+
+![Algorithm Design Methods & Greedy Strategy Diagram](/diagrams/dsa/directed-graphs-and-ada.svg)
 ### 1. Optimization Problems & Greedy Decisions
 Examples of optimization problems:
 - **Machine Scheduling**: Minimize total finish time; each job runs non-stop on one machine, one job per machine at a time.

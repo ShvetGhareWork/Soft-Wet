@@ -912,6 +912,18 @@ summary:focus-visible {
   display: block;
 }
 
+.markdown-body img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: var(--gutter-md) 0 var(--gutter-lg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--border-hard);
+  background-color: #121826;
+}
+
 html.dark .sketch-img {
   filter: invert(1) hue-rotate(180deg);
 }

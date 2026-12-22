@@ -16,6 +16,9 @@ complexity: getMin/Max: O(1), put/remove/meld: O(log n), initialize: O(n)
 
 ## Details
 
+
+
+![Priority Queues, Binary Heaps & Leftist Trees Diagram](/diagrams/dsa/priority-queues-and-heaps.svg)
 ### Binary Heaps (Array Layout)
 In a 1-indexed array `H[1..n]`:
 - Parent of `i`: `⌊i / 2⌋`

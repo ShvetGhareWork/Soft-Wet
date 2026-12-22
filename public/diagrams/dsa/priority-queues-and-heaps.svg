@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img" aria-label="MAX HEAP (ARRAY) &amp; BOTTOM-UP O(n) HEAPIFY">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F4C430"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ECC71"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5DA9E9"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9FA8C2"/>
+    </marker>
+  </defs>
+  <rect width="820" height="330" fill="#121826"/>
+  <rect x="14" y="12" width="792" height="44" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#F4C430" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="700">MAX HEAP (ARRAY) &amp; BOTTOM-UP O(n) HEAPIFY</text>
+  <text x="28" y="49" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11">Parent &gt;= Children; array[1..n] stores complete tree; Leftist trees meld in O(log n)</text>
+  <rect x="24" y="72" width="370" height="238" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="40" y="96" text-anchor="start" fill="#F4C430" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Max Heap Tree &lt;-&gt; Array[1..5]</text>
+  <line x1="195" y1="130" x2="130" y2="178" stroke="#3B4970" stroke-width="2"/>
+  <line x1="195" y1="130" x2="260" y2="178" stroke="#3B4970" stroke-width="2"/>
+  <line x1="130" y1="178" x2="95" y2="224" stroke="#3B4970" stroke-width="2"/>
+  <line x1="130" y1="178" x2="165" y2="224" stroke="#3B4970" stroke-width="2"/>
+  <circle cx="195" cy="130" r="17" fill="#1A2236" stroke="#F4C430" stroke-width="2"/>
+  <text x="195" y="134" text-anchor="middle" fill="#F4C430" font-family="ui-monospace, monospace" font-size="13" font-weight="700">90</text>
+  <circle cx="130" cy="178" r="17" fill="#1A2236" stroke="#5DA9E9" stroke-width="2"/>
+  <text x="130" y="182" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">70</text>
+  <circle cx="260" cy="178" r="17" fill="#1A2236" stroke="#5DA9E9" stroke-width="2"/>
+  <text x="260" y="182" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">50</text>
+  <circle cx="95" cy="224" r="16" fill="#1A2236" stroke="#2ECC71" stroke-width="2"/>
+  <text x="95" y="228" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">30</text>
+  <circle cx="165" cy="224" r="16" fill="#1A2236" stroke="#2ECC71" stroke-width="2"/>
+  <text x="165" y="228" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">40</text>
+  <rect x="60" y="256" width="52" height="32" rx="6" fill="#1A2236" stroke="#F4C430" stroke-width="1.8"/>
+  <text x="86.0" y="276.0" text-anchor="middle" fill="#F4C430" font-family="ui-monospace, monospace" font-size="13" font-weight="700">90</text>
+  <rect x="114" y="256" width="52" height="32" rx="6" fill="#1A2236" stroke="#5DA9E9" stroke-width="1.8"/>
+  <text x="140.0" y="276.0" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">70</text>
+  <rect x="168" y="256" width="52" height="32" rx="6" fill="#1A2236" stroke="#5DA9E9" stroke-width="1.8"/>
+  <text x="194.0" y="276.0" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">50</text>
+  <rect x="222" y="256" width="52" height="32" rx="6" fill="#1A2236" stroke="#2ECC71" stroke-width="1.8"/>
+  <text x="248.0" y="276.0" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">30</text>
+  <rect x="276" y="256" width="52" height="32" rx="6" fill="#1A2236" stroke="#2ECC71" stroke-width="1.8"/>
+  <text x="302.0" y="276.0" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">40</text>
+  <rect x="414" y="72" width="382" height="238" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="430" y="96" text-anchor="start" fill="#F4C430" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Operations &amp; Leftist Tree</text>
+  <text x="430" y="132" text-anchor="start" fill="#F2EFE9" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400">- Insert: append at end, bubble UP -&gt; O(log n)</text>
+  <text x="430" y="158" text-anchor="start" fill="#F2EFE9" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400">- Pop Max: move last to root, sink DOWN -&gt; O(log n)</text>
+  <text x="430" y="184" text-anchor="start" fill="#2ECC71" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">- Build Heap: sink from n/2..1 -&gt; O(n)!</text>
+  <rect x="430" y="206" width="350" height="68" rx="6" fill="#1A2236" stroke="#F4C430" stroke-width="1.8"/>
+  <text x="605.0" y="244.0" text-anchor="middle" fill="#F4C430" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Leftist Tree (Height-Biased): s(left) &gt;= s(right)
+Right spine has &lt;= log2(n+1) nodes
+-&gt; meld(A, B) in O(log n)!</text>
+</svg>

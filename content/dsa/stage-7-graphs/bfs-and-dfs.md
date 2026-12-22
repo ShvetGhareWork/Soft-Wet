@@ -16,6 +16,9 @@ complexity: Adjacency Lists: O(n + e); Adjacency Matrix: O(n²)
 
 ## Details
 
+
+
+![Graph Traversals — BFS & DFS Diagram](/diagrams/dsa/bfs-and-dfs.svg)
 ### 1. Breadth-First Search (BFS)
 1. Mark start vertex `v` as visited and push it into queue `Q`.
 2. While `Q` is not empty:

@@ -15,6 +15,9 @@ complexity: Time: O(n) expression evaluation | Space: O(n)
 
 ## Details
 
+
+
+![Trees & Expression Trees Diagram](/diagrams/dsa/trees-fundamentals.svg)
 ### Tree Terminology & Definitions
 - **Root**: Top node (no parent).
 - **Leaves (external nodes)**: Nodes with `0` children; **Internal nodes**: Nodes with `≥ 1` child.

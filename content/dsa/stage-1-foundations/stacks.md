@@ -16,6 +16,9 @@ complexity: Time: O(1) amortized push/pop | Space: O(n)
 
 ## Details
 
+
+
+![Stacks & Amortized Growth Diagram](/diagrams/dsa/stacks.svg)
 ### Stack ADT & Java Interface
 A Stack supports `push`, `pop`, `top`, `size`, and `isEmpty`. Separating the interface from the implementation keeps ADT errors (`StackEmptyException`) separate from array-specific limits (`StackFullException`).
 

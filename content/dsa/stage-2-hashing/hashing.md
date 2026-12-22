@@ -16,6 +16,9 @@ complexity: Time: O(1/(1-α)) expected probing | Space: O(m)
 
 ## Details
 
+
+
+![Hash Functions & Open Addressing Diagram](/diagrams/dsa/hashing.svg)
 ### Hash-Code & Compression Maps
 **1. Hash-Code Maps (Key → Integer)**:
 - *Integer cast*: Use the raw bits for `≤ 32`-bit numbers.

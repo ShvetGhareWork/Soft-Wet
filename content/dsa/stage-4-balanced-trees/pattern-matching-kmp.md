@@ -16,6 +16,9 @@ complexity: Preprocessing: O(m), Searching: O(n), Total: O(m + n) time & space
 
 ## Details
 
+
+
+![Pattern Matching & Knuth-Morris-Pratt (KMP) Diagram](/diagrams/dsa/pattern-matching-kmp.svg)
 ### The KMP Idea & Failure Function
 Suppose you matched `j` characters of `P` against `T`, and then `P[j] ≠ T[i]`. Because you already matched `P[0 .. j - 1]`, you know the last `j` characters of `T` before `i` are identical to `P[0 .. j - 1]`.
 

@@ -16,6 +16,9 @@ complexity: Search/Insert/Delete: O(log n)
 
 ## Details
 
+
+
+![AVL Trees & Height-Balanced BSTs Diagram](/diagrams/dsa/avl-trees.svg)
 ### The AVL Rule & Why Height Is `O(log n)`
 An **AVL Tree** is a BST where every node `x` maintains:
 

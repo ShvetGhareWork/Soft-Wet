@@ -16,6 +16,9 @@ complexity: Linear list: O(n²); Binary Min-Heap: O((n + e) log n); Fibonacci He
 
 ## Details
 
+
+
+![Shortest Path Algorithms Diagram](/diagrams/dsa/shortest-path-algorithms.svg)
 ### 1. How Dijkstra's Algorithm Works
 Because all edge weights are `≥ 0`, extending a path can never make it shorter. So at each step, the unfinalized vertex with the smallest tentative distance `d[v]` **must** already have its true shortest path!
 

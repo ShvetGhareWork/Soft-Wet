@@ -16,6 +16,9 @@ complexity: Time: O(n²) (Insertion Sort) / O(n) (Prefix Averages) | Space: O(1)
 
 ## Details
 
+
+
+![Asymptotic Analysis & Correctness Diagram](/diagrams/dsa/asymptotic-analysis.svg)
 ### Measuring Running Time & Insertion Sort
 Wall-clock timing (`System.currentTimeMillis()`) depends on your CPU, compiler, and test inputs. Counting primitive operations gives a hardware-independent formula in terms of input size `n`.
 

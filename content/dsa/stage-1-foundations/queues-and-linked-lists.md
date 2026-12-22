@@ -17,6 +17,9 @@ complexity: Time: O(1) enqueue/dequeue/deque ops | Space: O(n)
 
 ## Details
 
+
+
+![Queues, Deques & Linked Lists Diagram](/diagrams/dsa/queues-and-linked-lists.svg)
 ### Circular Array Queue
 Instead of shifting elements on `dequeue`, wrap `f` (front) and `r` (next free slot) around array `Q[0..N-1]` using `% N`:
 

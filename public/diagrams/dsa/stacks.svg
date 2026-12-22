@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img" aria-label="LIFO STACK &amp; MONOTONIC STOCK SPAN">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F4C430"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ECC71"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5DA9E9"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9FA8C2"/>
+    </marker>
+  </defs>
+  <rect width="820" height="330" fill="#121826"/>
+  <rect x="14" y="12" width="792" height="44" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#F4C430" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="700">LIFO STACK &amp; MONOTONIC STOCK SPAN</text>
+  <text x="28" y="49" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11">Push/Pop at top in O(1); Stock Span pops smaller prices once -&gt; O(n) total</text>
+  <rect x="24" y="72" width="260" height="238" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="40" y="96" text-anchor="start" fill="#F4C430" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Array Stack (LIFO)</text>
+  <rect x="74" y="244" width="120" height="32" rx="6" fill="#1F2B45" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="134.0" y="264.0" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">10</text>
+  <rect x="74" y="206" width="120" height="32" rx="6" fill="#1F2B45" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="134.0" y="226.0" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">25</text>
+  <rect x="74" y="168" width="120" height="32" rx="6" fill="#1F2B45" stroke="#2ECC71" stroke-width="1.8"/>
+  <text x="134.0" y="188.0" text-anchor="middle" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="13" font-weight="700">42</text>
+  <rect x="74" y="130" width="120" height="32" rx="6" fill="#121826" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="134.0" y="150.0" text-anchor="middle" fill="#9FA8C2" font-family="ui-monospace, monospace" font-size="13" font-weight="700">empty</text>
+  <line x1="228" y1="184" x2="198" y2="184" stroke="#2ECC71" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="232" y="188" text-anchor="start" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="12" font-weight="700">top = 2</text>
+  <text x="40" y="296" text-anchor="start" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400">Doubling (2N) -&gt; O(1) amortized</text>
+  <rect x="304" y="72" width="492" height="238" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="320" y="96" text-anchor="start" fill="#F4C430" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Stock Span: Day 4 (Price = 85)</text>
+  <rect x="324" y="120" width="62" height="46" rx="6" fill="#1A2236" stroke="#F4C430" stroke-width="1.8"/>
+  <text x="355.0" y="143.0" text-anchor="middle" fill="#F4C430" font-family="ui-monospace, monospace" font-size="13" font-weight="700">100</text>
+  <text x="355.0" y="158.0" text-anchor="middle" fill="#9FA8C2" font-family="system-ui, sans-serif" font-size="11">d0</text>
+  <rect x="396" y="120" width="62" height="46" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="427.0" y="143.0" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">80</text>
+  <text x="427.0" y="158.0" text-anchor="middle" fill="#9FA8C2" font-family="system-ui, sans-serif" font-size="11">d1</text>
+  <rect x="468" y="120" width="62" height="46" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="499.0" y="143.0" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">60</text>
+  <text x="499.0" y="158.0" text-anchor="middle" fill="#9FA8C2" font-family="system-ui, sans-serif" font-size="11">d2</text>
+  <rect x="540" y="120" width="62" height="46" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="571.0" y="143.0" text-anchor="middle" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">70</text>
+  <text x="571.0" y="158.0" text-anchor="middle" fill="#9FA8C2" font-family="system-ui, sans-serif" font-size="11">d3</text>
+  <rect x="612" y="120" width="62" height="46" rx="6" fill="#1A2236" stroke="#2ECC71" stroke-width="1.8"/>
+  <text x="643.0" y="143.0" text-anchor="middle" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="13" font-weight="700">85</text>
+  <text x="643.0" y="158.0" text-anchor="middle" fill="#9FA8C2" font-family="system-ui, sans-serif" font-size="11">d4 (now)</text>
+  <text x="324" y="198" text-anchor="start" fill="#E84393" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400">Pop d3 (70 &lt;= 85), pop d1 (80 &lt;= 85)</text>
+  <text x="324" y="220" text-anchor="start" fill="#2ECC71" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Stop at d0 (100 &gt; 85) -&gt; h(4) = 0</text>
+  <rect x="324" y="238" width="350" height="44" rx="6" fill="#142920" stroke="#2ECC71" stroke-width="1.8"/>
+  <text x="499.0" y="264.0" text-anchor="middle" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="13" font-weight="700">span[4] = 4 - h(4) = 4 - 0 = 4</text>
+  <text x="690" y="265" text-anchor="start" fill="#F4C430" font-family="ui-monospace, monospace" font-size="12" font-weight="700">O(n) total</text>
+</svg>

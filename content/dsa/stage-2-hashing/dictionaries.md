@@ -16,6 +16,9 @@ complexity: Time: O(log n) Binary Search / O(1 + α) Chaining | Space: O(n + m)
 
 ## Details
 
+
+
+![Dictionaries & Binary Search Diagram](/diagrams/dsa/dictionaries.svg)
 ### Binary Search (Recursive)
 ```java
 public static int binarySearch(int[] a, int k, int low, int high) {

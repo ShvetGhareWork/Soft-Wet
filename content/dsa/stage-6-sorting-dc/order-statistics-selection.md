@@ -16,6 +16,9 @@ complexity: Selection: O(n) expected / O(n) worst-case (BFPRT); Closest Pair: O(
 
 ## Details
 
+
+
+![Order Statistics & Closest Pair of Points Diagram](/diagrams/dsa/order-statistics-selection.svg)
 ### 1. Quickselect (Finding the `k`-th Smallest)
 Given `n` unsorted elements, find the element at rank `k - 1`:
 1. If `n ≤ 1`, return the single element.

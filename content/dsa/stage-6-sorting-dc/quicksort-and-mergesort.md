@@ -16,6 +16,9 @@ complexity: Quicksort: O(n log n) avg / O(n²) worst; Mergesort: O(n log n) wors
 
 ## Details
 
+
+
+![Quicksort & Mergesort Diagram](/diagrams/dsa/quicksort-and-mergesort.svg)
 ### 1. Quicksort & Hoare Partitioning (Lec 10)
 Quicksort sorts in three simple steps:
 1. **Divide**: Pick a pivot `x` and rearrange `a[p..r]` into `a[p..q]` (all `≤ x`) and `a[q + 1..r]` (all `≥ x`).

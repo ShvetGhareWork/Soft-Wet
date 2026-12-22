@@ -19,6 +19,9 @@ complexity: Prim's: O(n²) or O(e + n log n) Fib. heap; Kruskal's: O(n + e log e
 
 ## Details
 
+
+
+![Minimum Spanning Trees Diagram](/diagrams/dsa/minimum-spanning-trees.svg)
 ### 1. Kruskal's Algorithm & Union-Find
 Each tree in our growing forest is a disjoint set. Adding edge `(u, v)` creates a cycle **if and only if** `find(u) == find(v)` (they are already in the same component).
 

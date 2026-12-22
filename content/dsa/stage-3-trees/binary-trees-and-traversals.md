@@ -16,6 +16,9 @@ complexity: Time: O(n) traversals | Space: O(h) recursion / O(n) array or linked
 
 ## Details
 
+
+
+![Binary Trees & Traversals Diagram](/diagrams/dsa/binary-trees-and-traversals.svg)
 ### Array vs. Linked Representation
 Using 1-indexed level-order numbering (`i = 1` is root):
 - **Parent of `i`**: `⌊i / 2⌋` (`i > 1`)

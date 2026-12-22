@@ -16,6 +16,9 @@ complexity: Naive Recursive: O(2^n); Memoized / Iterative DP: O(cn); Traceback: 
 
 ## Details
 
+
+
+![Dynamic Programming & 0/1 Knapsack Diagram](/diagrams/dsa/dynamic-programming.svg)
 ### 1. State & Principle of Optimality (0/1 Knapsack)
 Maximize `∑(i = 1 to n) pᵢxᵢ` subject to `∑(i = 1 to n) wᵢxᵢ ≤ c` and `xᵢ ∈ {0, 1}`.
 - **State `(i, y)`**: Items `i..n` are still available, and remaining capacity is `y`.

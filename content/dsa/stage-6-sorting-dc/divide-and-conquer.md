@@ -16,6 +16,9 @@ complexity: Chessboard Tiling: Θ(4^k) = Θ(n²); Min-Max: ⌈3n/2⌉ − 2 comp
 
 ## Details
 
+
+
+![Divide and Conquer Paradigm Diagram](/diagrams/dsa/divide-and-conquer.svg)
 ### 1. The 4-Step Divide & Conquer Recipe
 1. **Base Case**: If the input is small enough (e.g., `n ≤ 2` for Min-Max, `n ≤ 10` for Sorting), solve it directly.
 2. **Divide**: Split the problem into `k ≥ 2` smaller subproblems of roughly equal size.

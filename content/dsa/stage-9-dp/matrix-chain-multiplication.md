@@ -16,6 +16,9 @@ complexity: DP Table: O(q³) time, O(q²) space; Traceback: O(q)
 
 ## Details
 
+
+
+![Matrix Chain Multiplication Diagram](/diagrams/dsa/matrix-chain-multiplication.svg)
 ### 1. Problem Setup
 Given `q` matrices `M₁, M₂, ..., M_q` where `Mᵢ` has dimensions `rᵢ × rᵢ₊₁` (stored in `r[1..q + 1]`):
 - Multiplying an `m × n` matrix by an `n × p` matrix costs `mnp` scalar multiplications.

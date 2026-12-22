@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img" aria-label="AVL ROTATIONS: SINGLE (LL) &amp; DOUBLE (LR)">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F4C430"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ECC71"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5DA9E9"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9FA8C2"/>
+    </marker>
+  </defs>
+  <rect width="820" height="330" fill="#121826"/>
+  <rect x="14" y="12" width="792" height="44" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#F4C430" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="700">AVL ROTATIONS: SINGLE (LL) &amp; DOUBLE (LR)</text>
+  <text x="28" y="49" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11">Balance factor bf = ht(left) - ht(right) in {-1, 0, +1}; Insert needs &lt;= 1 rotation</text>
+  <rect x="24" y="72" width="370" height="238" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="40" y="96" text-anchor="start" fill="#F4C430" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">LL Imbalance -&gt; Single Right Rotate</text>
+  <line x1="120" y1="138" x2="82" y2="188" stroke="#3B4970" stroke-width="2"/>
+  <line x1="82" y1="188" x2="52" y2="238" stroke="#3B4970" stroke-width="2"/>
+  <circle cx="120" cy="138" r="17" fill="#1A2236" stroke="#E84393" stroke-width="2"/>
+  <text x="120" y="142" text-anchor="middle" fill="#E84393" font-family="ui-monospace, monospace" font-size="13" font-weight="700">z</text>
+  <circle cx="82" cy="188" r="17" fill="#1A2236" stroke="#F4C430" stroke-width="2"/>
+  <text x="82" y="192" text-anchor="middle" fill="#F4C430" font-family="ui-monospace, monospace" font-size="13" font-weight="700">y</text>
+  <circle cx="52" cy="238" r="17" fill="#1A2236" stroke="#2ECC71" stroke-width="2"/>
+  <text x="52" y="242" text-anchor="middle" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="13" font-weight="700">x</text>
+  <line x1="165" y1="188" x2="225" y2="188" stroke="#F4C430" stroke-width="2" marker-end="url(#arr-gold)"/>
+  <line x1="300" y1="152" x2="258" y2="208" stroke="#3B4970" stroke-width="2"/>
+  <line x1="300" y1="152" x2="342" y2="208" stroke="#3B4970" stroke-width="2"/>
+  <circle cx="300" cy="152" r="18" fill="#1A2236" stroke="#F4C430" stroke-width="2"/>
+  <text x="300" y="156" text-anchor="middle" fill="#F4C430" font-family="ui-monospace, monospace" font-size="13" font-weight="700">y</text>
+  <circle cx="258" cy="208" r="18" fill="#1A2236" stroke="#2ECC71" stroke-width="2"/>
+  <text x="258" y="212" text-anchor="middle" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="13" font-weight="700">x</text>
+  <circle cx="342" cy="208" r="18" fill="#1A2236" stroke="#5DA9E9" stroke-width="2"/>
+  <text x="342" y="212" text-anchor="middle" fill="#5DA9E9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">z</text>
+  <text x="40" y="286" text-anchor="start" fill="#2ECC71" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Restores subtree height -&gt; stop!</text>
+  <rect x="414" y="72" width="382" height="238" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="430" y="96" text-anchor="start" fill="#F4C430" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">LR Imbalance -&gt; Rotate Left(y), Right(z)</text>
+  <line x1="512" y1="138" x2="466" y2="188" stroke="#3B4970" stroke-width="2"/>
+  <line x1="466" y1="188" x2="502" y2="238" stroke="#3B4970" stroke-width="2"/>
+  <circle cx="512" cy="138" r="17" fill="#1A2236" stroke="#E84393" stroke-width="2"/>
+  <text x="512" y="142" text-anchor="middle" fill="#E84393" font-family="ui-monospace, monospace" font-size="13" font-weight="700">z</text>
+  <circle cx="466" cy="188" r="17" fill="#1A2236" stroke="#5DA9E9" stroke-width="2"/>
+  <text x="466" y="192" text-anchor="middle" fill="#5DA9E9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">y</text>
+  <circle cx="502" cy="238" r="17" fill="#1A2236" stroke="#2ECC71" stroke-width="2"/>
+  <text x="502" y="242" text-anchor="middle" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="13" font-weight="700">x</text>
+  <line x1="548" y1="188" x2="608" y2="188" stroke="#2ECC71" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="695" y1="152" x2="650" y2="208" stroke="#3B4970" stroke-width="2"/>
+  <line x1="695" y1="152" x2="740" y2="208" stroke="#3B4970" stroke-width="2"/>
+  <circle cx="695" cy="152" r="18" fill="#1A2236" stroke="#2ECC71" stroke-width="2"/>
+  <text x="695" y="156" text-anchor="middle" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="13" font-weight="700">x</text>
+  <circle cx="650" cy="208" r="18" fill="#1A2236" stroke="#5DA9E9" stroke-width="2"/>
+  <text x="650" y="212" text-anchor="middle" fill="#5DA9E9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">y</text>
+  <circle cx="740" cy="208" r="18" fill="#1A2236" stroke="#5DA9E9" stroke-width="2"/>
+  <text x="740" y="212" text-anchor="middle" fill="#5DA9E9" font-family="ui-monospace, monospace" font-size="13" font-weight="700">z</text>
+  <text x="430" y="286" text-anchor="start" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400">Delete may shrink height -&gt; check up to root</text>
+</svg>

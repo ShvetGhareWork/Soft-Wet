@@ -16,6 +16,9 @@ complexity: Initialize: Θ(n), Get Winner: O(1), Replace & Replay: Θ(log n)
 
 ## Details
 
+
+
+![Tournament Trees (Winner & Loser Trees) Diagram](/diagrams/dsa/tournament-trees.svg)
 ### Winner Trees
 A **Winner Tree** for `n` players is like a knockout bracket:
 - `n` leaves hold the players; `n - 1` internal nodes hold match results (the **winner** of its two children).

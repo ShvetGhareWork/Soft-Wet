@@ -16,6 +16,9 @@ complexity: Search/Insert/Delete: O(h) worst-case O(n), expected O(log n)
 
 ## Details
 
+
+
+![Binary Search Trees & Indexed BSTs Diagram](/diagrams/dsa/binary-search-trees.svg)
 ### Ordered Dictionary & BST Rule
 A **Binary Search Tree (BST)** stores `(key, value)` pairs so that at every node `v`:
 - Everything in `v.left` is `≤ v.key`.

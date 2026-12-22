@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img" aria-label="ASYMPTOTIC GROWTH &amp; BIG-O UPPER BOUND">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F4C430"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ECC71"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5DA9E9"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9FA8C2"/>
+    </marker>
+  </defs>
+  <rect width="820" height="330" fill="#121826"/>
+  <rect x="14" y="12" width="792" height="44" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#F4C430" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="700">ASYMPTOTIC GROWTH &amp; BIG-O UPPER BOUND</text>
+  <text x="28" y="49" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11">Drop constants &amp; lower-order terms: f(n) &lt;= c * g(n) for all n &gt;= n0</text>
+  <rect x="24" y="72" width="370" height="238" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="40" y="96" text-anchor="start" fill="#F4C430" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Growth Hierarchy (n -&gt; infinity)</text>
+  <line x1="60" y1="280" x2="370" y2="280" stroke="#9FA8C2" stroke-width="1.5"/>
+  <line x1="60" y1="280" x2="60" y2="112" stroke="#9FA8C2" stroke-width="1.5"/>
+  <text x="365" y="295" text-anchor="end" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400">n</text>
+  <text x="48" y="120" text-anchor="end" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400">Time</text>
+  <path d="M 60 272 L 355 272" stroke="#2ECC71" stroke-width="2.5" fill="none"/>
+  <text x="358" y="275" text-anchor="start" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="11" font-weight="400">O(1)</text>
+  <path d="M 60 270 Q 170 250 355 244" stroke="#5DA9E9" stroke-width="2.5" fill="none"/>
+  <text x="358" y="247" text-anchor="start" fill="#5DA9E9" font-family="ui-monospace, monospace" font-size="11" font-weight="400">O(log n)</text>
+  <path d="M 60 272 L 355 205" stroke="#F2EFE9" stroke-width="2.5" fill="none"/>
+  <text x="358" y="208" text-anchor="start" fill="#F2EFE9" font-family="ui-monospace, monospace" font-size="11" font-weight="400">O(n)</text>
+  <path d="M 60 272 Q 210 220 355 155" stroke="#F4C430" stroke-width="2.5" fill="none"/>
+  <text x="358" y="158" text-anchor="start" fill="#F4C430" font-family="ui-monospace, monospace" font-size="11" font-weight="400">O(n log n)</text>
+  <path d="M 60 272 Q 190 250 260 116" stroke="#E84393" stroke-width="2.5" fill="none"/>
+  <text x="266" y="124" text-anchor="start" fill="#E84393" font-family="ui-monospace, monospace" font-size="11" font-weight="400">O(n^2) / O(2^n)</text>
+  <rect x="416" y="72" width="380" height="238" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="432" y="96" text-anchor="start" fill="#F4C430" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Big-O Crossing Point (n &gt;= n0)</text>
+  <line x1="446" y1="280" x2="770" y2="280" stroke="#9FA8C2" stroke-width="1.5"/>
+  <line x1="446" y1="280" x2="446" y2="112" stroke="#9FA8C2" stroke-width="1.5"/>
+  <path d="M 446 250 Q 520 180 600 185 T 765 125" stroke="#F4C430" stroke-width="2.5" fill="none"/>
+  <path d="M 446 215 Q 520 235 600 210 T 765 155" stroke="#2ECC71" stroke-width="2.5" fill="none"/>
+  <line x1="575" y1="115" x2="575" y2="280" stroke="#E84393" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="575" y="296" text-anchor="middle" fill="#E84393" font-family="ui-monospace, monospace" font-size="12" font-weight="700">n0</text>
+  <text x="710" y="120" text-anchor="start" fill="#F4C430" font-family="ui-monospace, monospace" font-size="12" font-weight="700">c * g(n)</text>
+  <text x="710" y="175" text-anchor="start" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="12" font-weight="700">f(n)</text>
+  <text x="590" y="260" text-anchor="start" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400">c * g(n) &gt;= f(n) forever</text>
+</svg>

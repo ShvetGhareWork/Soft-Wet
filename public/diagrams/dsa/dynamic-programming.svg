@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img" aria-label="DYNAMIC PROGRAMMING: MEMOIZATION &amp; BOTTOM-UP TABLE">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F4C430"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ECC71"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5DA9E9"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9FA8C2"/>
+    </marker>
+  </defs>
+  <rect width="820" height="330" fill="#121826"/>
+  <rect x="14" y="12" width="792" height="44" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#F4C430" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="700">DYNAMIC PROGRAMMING: MEMOIZATION &amp; BOTTOM-UP TABLE</text>
+  <text x="28" y="49" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11">Optimal substructure + overlapping subproblems -&gt; solve each state once in a table</text>
+  <rect x="24" y="72" width="370" height="238" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="40" y="96" text-anchor="start" fill="#F4C430" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Why DP Beats Naive Recursion</text>
+  <rect x="44" y="124" width="330" height="52" rx="6" fill="#1A2236" stroke="#E84393" stroke-width="1.8"/>
+  <text x="209.0" y="154.0" text-anchor="middle" fill="#E84393" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Naive Recursion: Re-solves same states
+Exponential O(2^n) work!</text>
+  <line x1="209" y1="178" x2="209" y2="206" stroke="#2ECC71" stroke-width="2" marker-end="url(#arr-green)"/>
+  <rect x="44" y="210" width="330" height="56" rx="6" fill="#1A2236" stroke="#2ECC71" stroke-width="1.8"/>
+  <text x="209.0" y="242.0" text-anchor="middle" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Bottom-Up DP Table: Fill smallest subproblems
+first -&gt; Polynomial O(n * c) time!</text>
+  <text x="44" y="290" text-anchor="start" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400">Trace back decisions via dp[i][y] != dp[i+1][y]</text>
+  <rect x="414" y="72" width="382" height="238" rx="6" fill="#1A2236" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="430" y="96" text-anchor="start" fill="#F4C430" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">0/1 Knapsack Table dp[i][y]</text>
+  <rect x="440" y="128" width="330" height="110" rx="6" fill="#121826" stroke="#3B4970" stroke-width="1.8"/>
+  <text x="456" y="154" text-anchor="start" fill="#5DA9E9" font-family="ui-monospace, monospace" font-size="12" font-weight="400">Skip item i:  dp[i+1][y]</text>
+  <text x="456" y="180" text-anchor="start" fill="#2ECC71" font-family="ui-monospace, monospace" font-size="12" font-weight="400">Take item i:  dp[i+1][y - w[i]] + p[i]</text>
+  <text x="456" y="214" text-anchor="start" fill="#F4C430" font-family="ui-monospace, monospace" font-size="13" font-weight="700">dp[i][y] = max(skip, take)</text>
+  <text x="430" y="274" text-anchor="start" fill="#9FA8C2" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400">1D rolling array reduces space from O(nc) to O(c)</text>
+</svg>

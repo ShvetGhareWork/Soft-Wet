@@ -16,6 +16,9 @@ complexity: Adjacency Matrix: O(n²) space, O(n) degree/neighbors; Adjacency Lis
 
 ## Details
 
+
+
+![Graph Concepts & Representations Diagram](/diagrams/dsa/graph-representations.svg)
 ### 1. Core Graph Terms
 - **Path**: A sequence of vertices joined by edges. In a weighted graph, path length = sum of its edge weights.
 - **Cycle Removal**: Removing an edge from a cycle never disconnects the graph.

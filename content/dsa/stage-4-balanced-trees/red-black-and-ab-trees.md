@@ -16,6 +16,9 @@ complexity: Search/Insert/Delete: O(log n), at most 1 rotation per update
 
 ## Details
 
+
+
+![Red-Black Trees & (a,b) Trees Diagram](/diagrams/dsa/red-black-and-ab-trees.svg)
 ### The 3 Rules & Height Bound
 Treat missing children as black `null` leaves. A **Red-Black Tree** is a BST colored red/black such that:
 1. **Root**: The root is black.

@@ -16,6 +16,9 @@ complexity: Trie query: O(dm); Suffix Tree: O(n) space, O(|P| + k) search
 
 ## Details
 
+
+
+![Tries, Compressed Tries & Suffix Trees Diagram](/diagrams/dsa/tries-and-suffix-tries.svg)
 ### Standard Tries
 A **Standard Trie** stores a set of strings `S` in an ordered tree:
 - Each node (except the root) holds one character.
