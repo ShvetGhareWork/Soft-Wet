@@ -62,6 +62,25 @@ export function HomePage({ onOpenSearch }: HomePageProps) {
           </div>
         </div>
 
+        <Link to="/dsa" className="sbr-addon-banner">
+          <div className="sbr-addon-banner-top">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span className="stand-badge">NEW ADDON • PART 7</span>
+              <span className="menacing-tag" aria-hidden="true">ゴゴゴゴ</span>
+            </div>
+            <span className="accent-link" style={{ fontSize: '14px' }}>
+              <span>Enter Steel Ball Run</span>
+              <ArrowForwardIcon size={16} />
+            </span>
+          </div>
+          <h2 className="h-md jojo-display" style={{ margin: 0 }}>
+            Steel Ball Run: IITD DSA Notes
+          </h2>
+          <p style={{ margin: 0, fontSize: '14px', color: 'var(--muted)' }}>
+            37 lectures by Dr. Naveen Garg (IIT Delhi / NPTEL) — from Stacks &amp; Hashing to AVL, Red-Black Trees, Graphs, MST, and Dynamic Programming.
+          </p>
+        </Link>
+
         <section aria-label="Note sections" className="sections-list">
           {sections.map((section, idx) => (
             <div key={section.slug} className="section-item">

@@ -1280,3 +1280,137 @@ html:not(.dark) .token.attr-value {
 .token.number {
   color: var(--accent);
 }
+
+/* Universe Switcher (HLD/LLD vs. Part 7: Steel Ball Run DSA) */
+.universe-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.universe-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  text-align: center;
+}
+
+.universe-tab:hover {
+  color: var(--on-bg);
+  background-color: var(--surface-hover);
+}
+
+.universe-tab.active {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--border-hard);
+  box-shadow: 2px 2px 0 var(--border-hard);
+}
+
+/* HomePage SBR Addon Banner */
+.sbr-addon-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-sm);
+  padding: var(--gutter-md) var(--gutter-lg);
+  border: 2px solid var(--border);
+  border-left: 6px solid var(--accent-2);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  box-shadow: 4px 4px 0 var(--border-hard);
+  transition: var(--transition-color);
+}
+
+.sbr-addon-banner:hover {
+  background-color: var(--surface-hover);
+  transform: translate(-1px, -1px);
+}
+
+.sbr-addon-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--gutter-sm);
+}
+
+/* DSA Topic Metadata Pills */
+.dsa-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter-sm);
+  margin-top: var(--gutter-xs);
+}
+
+.dsa-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--on-surface);
+}
+
+.dsa-pill-accent {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Search Track Badge */
+.search-track-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  background-color: var(--bg);
+}
+
+/* Custom Theme-Aware Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}

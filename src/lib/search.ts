@@ -1,5 +1,5 @@
 import FlexSearch from 'flexsearch';
-import { getAllTopics, type Topic } from './notes';
+import { getAllTopics, type Topic, type Track } from './notes';
 
 const topics = getAllTopics();
 
@@ -13,6 +13,8 @@ topics.forEach((topic, i) => {
     topic.title,
     topic.summary,
     topic.section,
+    topic.lecture ?? '',
+    topic.complexity ?? '',
     topic.rawBody,
   ].join(' ');
   index.add(i, searchable);
@@ -20,6 +22,7 @@ topics.forEach((topic, i) => {
 
 export interface SearchGroup {
   section: string;
+  track: Track;
   items: Topic[];
 }
 
@@ -29,16 +32,18 @@ export function searchTopics(query: string): SearchGroup[] {
     ? (index.search(trimmed, { limit: 25 }) as number[]).map((id) => topics[id])
     : topics.slice(0, 8);
 
-  const groupsMap = new Map<string, Topic[]>();
+  const groupsMap = new Map<string, { track: Track; items: Topic[] }>();
   for (const topic of matched) {
     if (!topic) continue;
-    const list = groupsMap.get(topic.section) ?? [];
-    list.push(topic);
-    groupsMap.set(topic.section, list);
+    const key = `${topic.track}::${topic.section}`;
+    const entry = groupsMap.get(key) ?? { track: topic.track, items: [] };
+    entry.items.push(topic);
+    groupsMap.set(key, entry);
   }
 
-  return Array.from(groupsMap.entries()).map(([section, items]) => ({
-    section,
-    items,
+  return Array.from(groupsMap.entries()).map(([key, val]) => ({
+    section: key.split('::').slice(1).join('::'),
+    track: val.track,
+    items: val.items,
   }));
 }

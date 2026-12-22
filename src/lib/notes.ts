@@ -1,4 +1,7 @@
+export type Track = 'hld-lld' | 'dsa';
+
 export interface Topic {
+  track: Track;
   slug: string;
   sectionSlug: string;
   path: string;
@@ -6,7 +9,9 @@ export interface Topic {
   summary: string;
   section: string;
   order: number;
-  sketch: string;
+  sketch: string | null;
+  lecture?: string;
+  complexity?: string;
   rawBody: string;
   keyPointsMd: string;
   detailsMd: string;
@@ -16,15 +21,28 @@ export interface Topic {
 export interface SectionGroup {
   name: string;
   slug: string;
+  track: Track;
   topics: Topic[];
 }
 
-const SECTION_ORDER = [
+const HLD_SECTION_ORDER = [
   'Distributed Systems',
   'Java and Spring',
   'Messaging and Caching',
   'Microservices',
   'Design Patterns',
+];
+
+const DSA_SECTION_ORDER = [
+  'Stage 1: San Diego Beach — Foundations & Linear Structures',
+  'Stage 2: Arizona Desert — Dictionaries & Hashing',
+  'Stage 3: Rocky Mountains — Trees & Traversals',
+  "Stage 4: Devil's Palm — Balanced Search Trees & Tries",
+  'Stage 5: Mississippi River — Priority Queues & Heaps',
+  'Stage 6: Kansas & Chicago — Sorting, Selection & D&C',
+  'Stage 7: Mackinac Island — Graph Theory & Traversals',
+  'Stage 8: Philadelphia — Shortest Paths & MST',
+  'Stage 9: Manhattan Finish — Dynamic Programming',
 ];
 
 const rawModules = import.meta.glob('/content/**/*.md', {
@@ -48,7 +66,13 @@ function parseFrontmatter(raw: string): {
     const idx = line.indexOf(':');
     if (idx === -1) continue;
     const key = line.slice(0, idx).trim();
-    const val = line.slice(idx + 1).trim();
+    let val = line.slice(idx + 1).trim();
+    if (
+      (val.startsWith('"') && val.endsWith('"')) ||
+      (val.startsWith("'") && val.endsWith("'"))
+    ) {
+      val = val.slice(1, -1);
+    }
     data[key] = val;
   }
 
@@ -96,6 +120,8 @@ function splitSections(body: string): {
 
 const allTopics: Topic[] = Object.entries(rawModules)
   .map(([filePath, raw]) => {
+    const isDsa = filePath.startsWith('/content/dsa/');
+    const track: Track = isDsa ? 'dsa' : 'hld-lld';
     const parts = filePath.split('/');
     const fileName = parts[parts.length - 1] ?? '';
     const sectionSlug = parts[parts.length - 2] ?? '';
@@ -104,15 +130,26 @@ const allTopics: Topic[] = Object.entries(rawModules)
     const { data, body } = parseFrontmatter(raw);
     const { keyPointsMd, detailsMd, interviewTrapMd } = splitSections(body);
 
+    const path = isDsa
+      ? `/dsa/${sectionSlug}/${slug}`
+      : `/${sectionSlug}/${slug}`;
+
+    const sketch = isDsa
+      ? data.sketch || null
+      : data.sketch || `/pages/${slug}.png`;
+
     return {
+      track,
       slug,
       sectionSlug,
-      path: `/${sectionSlug}/${slug}`,
+      path,
       title: data.title || slug,
       summary: data.summary || '',
       section: data.section || sectionSlug,
       order: Number(data.order) || 999,
-      sketch: data.sketch || `/pages/${slug}.png`,
+      sketch,
+      lecture: data.lecture || undefined,
+      complexity: data.complexity || undefined,
       rawBody: body,
       keyPointsMd,
       detailsMd,
@@ -121,26 +158,63 @@ const allTopics: Topic[] = Object.entries(rawModules)
   })
   .sort((a, b) => a.order - b.order);
 
-const sectionGroups: SectionGroup[] = SECTION_ORDER.map((name) => {
-  const topics = allTopics.filter((t) => t.section === name);
-  return {
-    name,
-    slug: topics[0]?.sectionSlug || name.toLowerCase().replace(/\s+/g, '-'),
-    topics,
-  };
-}).filter((g) => g.topics.length > 0);
+function buildSections(track: Track, orderList: string[]): SectionGroup[] {
+  const trackTopics = allTopics.filter((t) => t.track === track);
+  const ordered = orderList
+    .map((name) => {
+      const topics = trackTopics.filter((t) => t.section === name);
+      return {
+        name,
+        slug: topics[0]?.sectionSlug || name.toLowerCase().replace(/\s+/g, '-'),
+        track,
+        topics,
+      };
+    })
+    .filter((g) => g.topics.length > 0);
 
-export function getAllTopics(): Topic[] {
-  return allTopics;
+  // Include any sections not explicitly in orderList at the end
+  const seenNames = new Set(ordered.map((g) => g.name));
+  const extraMap = new Map<string, Topic[]>();
+  for (const t of trackTopics) {
+    if (!seenNames.has(t.section)) {
+      const list = extraMap.get(t.section) ?? [];
+      list.push(t);
+      extraMap.set(t.section, list);
+    }
+  }
+  for (const [name, topics] of extraMap.entries()) {
+    ordered.push({
+      name,
+      slug: topics[0]?.sectionSlug || name.toLowerCase().replace(/\s+/g, '-'),
+      track,
+      topics,
+    });
+  }
+
+  return ordered;
 }
 
-export function getSections(): SectionGroup[] {
-  return sectionGroups;
+const sectionsByTrack: Record<Track, SectionGroup[]> = {
+  'hld-lld': buildSections('hld-lld', HLD_SECTION_ORDER),
+  dsa: buildSections('dsa', DSA_SECTION_ORDER),
+};
+
+export function getAllTopics(track?: Track): Topic[] {
+  if (!track) return allTopics;
+  return allTopics.filter((t) => t.track === track);
 }
 
-export function getTopicByPath(sectionSlug: string, topicSlug: string): Topic | undefined {
+export function getSections(track: Track = 'hld-lld'): SectionGroup[] {
+  return sectionsByTrack[track];
+}
+
+export function getTopicByPath(
+  sectionSlug: string,
+  topicSlug: string,
+  track: Track = 'hld-lld'
+): Topic | undefined {
   return allTopics.find(
-    (t) => t.sectionSlug === sectionSlug && t.slug === topicSlug
+    (t) => t.track === track && t.sectionSlug === sectionSlug && t.slug === topicSlug
   );
 }
 
@@ -148,10 +222,11 @@ export function getAdjacentTopics(topic: Topic): {
   prev: Topic | null;
   next: Topic | null;
 } {
-  const idx = allTopics.findIndex((t) => t.path === topic.path);
+  const trackTopics = allTopics.filter((t) => t.track === topic.track);
+  const idx = trackTopics.findIndex((t) => t.path === topic.path);
   if (idx === -1) return { prev: null, next: null };
   return {
-    prev: idx > 0 ? allTopics[idx - 1] : null,
-    next: idx < allTopics.length - 1 ? allTopics[idx + 1] : null,
+    prev: idx > 0 ? trackTopics[idx - 1] : null,
+    next: idx < trackTopics.length - 1 ? trackTopics[idx + 1] : null,
   };
 }

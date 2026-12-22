@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { getAdjacentTopics, getTopicByPath } from '../lib/notes';
+import { getAdjacentTopics, getTopicByPath, type Track } from '../lib/notes';
 import { CodeBlock } from '../components/CodeBlock';
 import { ExpandMoreIcon } from '../components/Icons';
 
@@ -32,9 +32,13 @@ const markdownComponents: Components = {
   },
 };
 
-export function TopicPage() {
+interface TopicPageProps {
+  track?: Track;
+}
+
+export function TopicPage({ track = 'hld-lld' }: TopicPageProps) {
   const { sectionSlug = '', topicSlug = '' } = useParams();
-  const topic = getTopicByPath(sectionSlug, topicSlug);
+  const topic = getTopicByPath(sectionSlug, topicSlug, track);
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
@@ -67,12 +71,22 @@ export function TopicPage() {
       <main className="reading-col">
         <header className="topic-header">
           <nav aria-label="Breadcrumb" className="breadcrumb">
-            <Link to="/">{topic.section}</Link>
+            <Link to={track === 'dsa' ? '/dsa' : '/'}>{topic.section}</Link>
             <span aria-hidden="true">/</span>
             <span className="breadcrumb-current">{topic.title}</span>
           </nav>
           <h1 className="h-lg jojo-display">{topic.title}</h1>
           <p className="lead-text">{topic.summary}</p>
+          {(topic.lecture || topic.complexity) && (
+            <div className="dsa-meta-row">
+              {topic.lecture && (
+                <span className="dsa-pill dsa-pill-accent">{topic.lecture}</span>
+              )}
+              {topic.complexity && (
+                <span className="dsa-pill">{topic.complexity}</span>
+              )}
+            </div>
+          )}
         </header>
 
         {topic.keyPointsMd && (
@@ -96,7 +110,7 @@ export function TopicPage() {
         {topic.interviewTrapMd && (
           <section id="interview-trap" className="callout-trap">
             <div className="callout-trap-header">
-              <h3>Menacing Interview Trap</h3>
+              <h3>{track === 'dsa' ? 'Lesson 5: Golden Spin Trap' : 'Menacing Interview Trap'}</h3>
               <span className="menacing-tag" aria-hidden="true">ゴゴゴゴ</span>
             </div>
             <div className="markdown-body">
@@ -107,31 +121,33 @@ export function TopicPage() {
           </section>
         )}
 
-        <section id="original-sketch">
-          <details className="sketch-details">
-            <summary className="sketch-summary">
-              <span>Original sketch (Hermit Purple Vision)</span>
-              <ExpandMoreIcon size={18} />
-            </summary>
-            <div className="sketch-body">
-              <div className="sketch-frame">
-                {!imgError ? (
-                  <img
-                    src={topic.sketch}
-                    alt={`Handwritten notebook page for ${topic.title}`}
-                    className="sketch-img"
-                    loading="lazy"
-                    onError={() => setImgError(true)}
-                  />
-                ) : (
-                  <div className="sketch-missing">
-                    Sketch image not found at <code>{topic.sketch}</code>. Add the scanned page to <code>public{topic.sketch}</code>.
-                  </div>
-                )}
+        {topic.sketch && (
+          <section id="original-sketch">
+            <details className="sketch-details">
+              <summary className="sketch-summary">
+                <span>Original sketch (Hermit Purple Vision)</span>
+                <ExpandMoreIcon size={18} />
+              </summary>
+              <div className="sketch-body">
+                <div className="sketch-frame">
+                  {!imgError ? (
+                    <img
+                      src={topic.sketch}
+                      alt={`Handwritten notebook page for ${topic.title}`}
+                      className="sketch-img"
+                      loading="lazy"
+                      onError={() => setImgError(true)}
+                    />
+                  ) : (
+                    <div className="sketch-missing">
+                      Sketch image not found at <code>{topic.sketch}</code>. Add the scanned page to <code>public{topic.sketch}</code>.
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          </details>
-        </section>
+            </details>
+          </section>
+        )}
 
         <nav aria-label="Pagination" className="pagination">
           {prev ? (
@@ -170,9 +186,11 @@ export function TopicPage() {
                 <a href="#interview-trap">Interview trap</a>
               </li>
             )}
-            <li>
-              <a href="#original-sketch">Original sketch</a>
-            </li>
+            {topic.sketch && (
+              <li>
+                <a href="#original-sketch">Original sketch</a>
+              </li>
+            )}
           </ul>
         </div>
       </aside>

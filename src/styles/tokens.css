@@ -57,3 +57,49 @@ html.dark {
   --link: #F5C542;
   --scrim: rgba(10, 6, 18, 0.86);
 }
+
+/* Part 7: Steel Ball Run (DSA Universe) - Light ("1890 Desert & Golden Ratio") */
+html[data-universe="sbr"] {
+  --accent: #1B7A43;
+  --accent-2: #2454A6;
+  --accent-3: #C48414;
+  --on-accent: #FFFFFF;
+
+  --bg: #F7F1E3;
+  --on-bg: #1A1410;
+  --surface: #EDE3CE;
+  --on-surface: #1A1410;
+  --surface-hover: #E2D5BA;
+  --on-surface-hover: #1A1410;
+  --muted: #625347;
+  --border: #231914;
+  --border-subtle: #D3C5AA;
+  --border-hard: #231914;
+  --callout: #E8F2EA;
+  --on-callout: #1A1410;
+  --link: #1B7A43;
+  --scrim: rgba(26, 20, 16, 0.82);
+}
+
+/* Part 7: Steel Ball Run (DSA Universe) - Dark ("D4C / Devil's Palm Night") */
+html.dark[data-universe="sbr"] {
+  --accent: #F4C430;
+  --accent-2: #2ECC71;
+  --accent-3: #D63B74;
+  --on-accent: #0D111C;
+
+  --bg: #0D111C;
+  --on-bg: #F2EFE9;
+  --surface: #151C2E;
+  --on-surface: #F2EFE9;
+  --surface-hover: #1E2740;
+  --on-surface-hover: #F2EFE9;
+  --muted: #9FA8C2;
+  --border: #3B4970;
+  --border-subtle: #242E4A;
+  --border-hard: #F4C430;
+  --callout: #1A162B;
+  --on-callout: #F2EFE9;
+  --link: #F4C430;
+  --scrim: rgba(8, 10, 18, 0.86);
+}

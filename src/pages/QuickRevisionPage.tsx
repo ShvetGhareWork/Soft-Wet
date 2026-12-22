@@ -1,11 +1,16 @@
 import { Fragment, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getSections } from '../lib/notes';
+import { getSections, type Track } from '../lib/notes';
 import { FilterIcon } from '../components/Icons';
 
-export function QuickRevisionPage() {
+interface QuickRevisionPageProps {
+  track?: Track;
+}
+
+export function QuickRevisionPage({ track = 'hld-lld' }: QuickRevisionPageProps) {
   const [filter, setFilter] = useState('');
-  const sections = getSections();
+  const sections = getSections(track);
+  const isDsa = track === 'dsa';
 
   const filteredSections = useMemo(() => {
     const q = filter.trim().toLowerCase();
@@ -29,11 +34,17 @@ export function QuickRevisionPage() {
       <main className="reading-col" style={{ gap: 'var(--gutter-lg)' }}>
         <header style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gutter-sm)' }}>
           <div className="jojo-hero-meta">
-            <span className="stand-badge">STAND STATS</span>
+            <span className="stand-badge">{isDsa ? 'GOLDEN SPIN STATS' : 'STAND STATS'}</span>
             <span className="menacing-tag" aria-hidden="true">ゴゴゴゴ</span>
           </div>
-          <h1 className="h-lg jojo-display">Quick revision</h1>
-          <p className="lead-text">&ldquo;Yare Yare Daze...&rdquo; — One-line revision summaries grouped by section.</p>
+          <h1 className="h-lg jojo-display">
+            {isDsa ? 'Steel Ball Run: Quick Revision' : 'Quick revision'}
+          </h1>
+          <p className="lead-text">
+            {isDsa
+              ? '“Nyoho!” — One-line summaries & complexities across all 9 IITD DSA race stages.'
+              : '“Yare Yare Daze...” — One-line revision summaries grouped by section.'}
+          </p>
         </header>
 
         <label className="filter-wrap">

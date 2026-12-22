@@ -118,8 +118,13 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             </div>
           ) : (
             groups.map((group) => (
-              <div key={group.section}>
-                <div className="search-group-title">{group.section}</div>
+              <div key={`${group.track}-${group.section}`}>
+                <div className="search-group-title" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                  <span>{group.section}</span>
+                  <span className="search-track-badge">
+                    {group.track === 'dsa' ? 'SBR: DSA' : 'HLD/LLD'}
+                  </span>
+                </div>
                 <ul className="search-result-list">
                   {group.items.map((item) => {
                     runningIndex += 1;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { getSections } from '../lib/notes';
+import { getSections, type Track } from '../lib/notes';
 import {
   ChevronRightIcon,
   CloseIcon,
@@ -19,12 +19,18 @@ interface LayoutProps {
 }
 
 export function Layout({ children, searchOpen, setSearchOpen }: LayoutProps) {
-  const sections = getSections();
   const location = useLocation();
+  const isDsa = location.pathname === '/dsa' || location.pathname.startsWith('/dsa/');
+  const activeTrack: Track = isDsa ? 'dsa' : 'hld-lld';
+  const sections = getSections(activeTrack);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [isDark, setIsDark] = useState(() =>
     document.documentElement.classList.contains('dark')
   );
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-universe', isDsa ? 'sbr' : 'hld');
+  }, [isDsa]);
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -71,18 +77,27 @@ export function Layout({ children, searchOpen, setSearchOpen }: LayoutProps) {
       <aside className="sidebar" aria-label="Primary navigation">
         <div className="sidebar-header">
           <div className="sidebar-brand-row">
-            <Link to="/" className="brand-link">
-              Shvet&apos;s Bizarre Notes
+            <Link to={isDsa ? '/dsa' : '/'} className="brand-link">
+              {isDsa ? 'Steel Ball Run: DSA' : "Shvet's Bizarre Notes"}
             </Link>
             <button
               type="button"
               className="theme-toggle"
               onClick={toggleTheme}
-              aria-label={isDark ? 'Switch to Morioh Light mode' : 'Switch to ZA WARUDO Dark mode'}
-              title={isDark ? 'Switch to Morioh Light mode' : 'Switch to ZA WARUDO Dark mode'}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {isDark ? <SunIcon size={16} /> : <MoonIcon size={16} />}
             </button>
+          </div>
+
+          <div className="universe-switcher" role="navigation" aria-label="Note universe">
+            <Link to="/" className={`universe-tab${!isDsa ? ' active' : ''}`}>
+              HLD / LLD
+            </Link>
+            <Link to="/dsa" className={`universe-tab${isDsa ? ' active' : ''}`}>
+              SBR: DSA
+            </Link>
           </div>
 
           <button
@@ -99,7 +114,7 @@ export function Layout({ children, searchOpen, setSearchOpen }: LayoutProps) {
           </button>
 
           <NavLink
-            to="/quick-revision"
+            to={isDsa ? '/dsa/quick-revision' : '/quick-revision'}
             className={({ isActive }) =>
               `quick-rev-link${isActive ? ' active' : ''}`
             }
@@ -118,7 +133,7 @@ export function Layout({ children, searchOpen, setSearchOpen }: LayoutProps) {
               <details
                 key={section.slug}
                 className="nav-section"
-                open={hasActiveTopic || location.pathname === '/'}
+                open={hasActiveTopic || location.pathname === '/' || location.pathname === '/dsa'}
               >
                 <summary>
                   <span>{section.name}</span>
@@ -159,8 +174,8 @@ export function Layout({ children, searchOpen, setSearchOpen }: LayoutProps) {
             <MenuIcon size={20} />
           </button>
 
-          <Link to="/" className="brand-link">
-            Shvet&apos;s Bizarre Notes
+          <Link to={isDsa ? '/dsa' : '/'} className="brand-link">
+            {isDsa ? 'Steel Ball Run: DSA' : "Shvet's Bizarre Notes"}
           </Link>
 
           <div className="mobile-topbar-actions">
@@ -216,8 +231,16 @@ export function Layout({ children, searchOpen, setSearchOpen }: LayoutProps) {
             </header>
 
             <nav className="drawer-nav" aria-label="Mobile topics">
+              <div className="universe-switcher" style={{ marginBottom: '8px' }}>
+                <Link to="/" className={`universe-tab${!isDsa ? ' active' : ''}`}>
+                  HLD / LLD
+                </Link>
+                <Link to="/dsa" className={`universe-tab${isDsa ? ' active' : ''}`}>
+                  SBR: DSA
+                </Link>
+              </div>
               <NavLink
-                to="/quick-revision"
+                to={isDsa ? '/dsa/quick-revision' : '/quick-revision'}
                 className={({ isActive }) =>
                   `drawer-topic-link${isActive ? ' active' : ''}`
                 }
